@@ -3,7 +3,137 @@
 % ==========================================
 \chapter{DESAIN KONSEP SOLUSI}
 \label{chap:desain-konsep-solusi}
-Ilustrasikan desain konsep solusi dalam bentuk model konseptual dan penjelasan secara ringkas, 
-beserta perbedaannya dengan sistem saat ini. Ilustrasi harus dapat dibandingkan (\textit{before} and \textit{after}). 
-Karena masih berupa proposal, bab ini hanya berisi gambar desain konsep solusi tersebut dan 
-penjelasan perbandingannya dengan gambar sistem yang ada saat ini (yang tergambar di awal Bab \ref{chap:analisis-masalah}).
+
+\section{Desain Konsep}
+\label{sec:desain-konsep}
+
+Model \textit{Fair \& Efficient Cross-Domain Deepfake Detector} dirancang untuk mengatasi tiga tantangan utama dalam deteksi \textit{deepfake} video konten Indonesia: (1) \textit{robustness} terhadap kompresi dan kualitas rendah, (2) \textit{fairness} antar kelompok demografis untuk menghindari bias rasial, dan (3) generalisasi yang baik pada \textit{cross-dataset}. Model ini mengintegrasikan tiga domain fitur (spasial, temporal, dan frekuensi) dengan pembelajaran berbasis \textit{fairness} untuk mencapai keseimbangan optimal antara akurasi, \textit{robustness}, dan \textit{fairness}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/gambar3.png}
+    \caption{Model Konseptual Model yang Diajukan}
+    \label{fig:model-konseptual-usulan}
+\end{figure}
+
+Gambar \ref{fig:model-konseptual-usulan} menunjukkan model konseptual sistem yang terdiri dari lima komponen utama yang bekerja secara terintegrasi: (1) \textit{Preprocessing Pipeline} untuk mempersiapkan data input, (2) \textit{Multi-Domain Feature Extraction} dengan tiga \textit{branch} paralel untuk mengekstrak fitur spasial, temporal, dan frekuensi, (3) \textit{Cross-Domain Fusion Module} untuk menggabungkan representasi fitur dari ketiga domain, (4) \textit{Multi-Task Learning Heads} untuk klasifikasi dan tugas tambahan, serta (5) \textit{Fairness Optimization Module} untuk memastikan performa yang seimbang antar kelompok demografis.
+
+Arsitektur model terdiri dari lima komponen utama yang bekerja secara terintegrasi:
+
+\subsection{Komponen A: \textit{Preprocessing Pipeline}}
+\label{subsec:preprocessing-pipeline}
+
+\textit{Preprocessing Pipeline} berfungsi untuk mempersiapkan data video input menjadi format yang siap diproses oleh model. Tahapan \textit{preprocessing} terdiri dari:
+
+\begin{enumerate}
+    \item \textbf{Ekstraksi \textit{Frame} dari Video Input}
+    
+    Video input dipecah menjadi urutan \textit{frame} gambar dengan \textit{sampling rate} yang konsisten.
+    
+    \item \textbf{Deteksi dan \textit{Cropping} Wajah}
+    
+    Deteksi wajah dilakukan pada setiap \textit{frame} menggunakan algoritma MTCNN (\textit{Multi-task Cascaded Convolutional Networks}). MTCNN dipilih karena kemampuannya mendeteksi wajah dengan berbagai ukuran dan pose secara efisien. Proses deteksi menghasilkan \textit{bounding box} koordinat ($x_1, y_1, x_2, y_2$) yang kemudian digunakan untuk \textit{cropping} area wajah.
+    
+    \item \textbf{\textit{Alignment} dan Normalisasi Wajah}
+    
+    \textit{Face alignment} dilakukan untuk mengurangi variasi pose dengan menyelaraskan posisi mata dan hidung ke posisi standar.
+    
+    \item \textbf{Augmentasi Data}
+    
+    Augmentasi data diterapkan untuk meningkatkan \textit{robustness} model terhadap variasi kondisi dunia nyata.
+\end{enumerate}
+
+\subsection{Komponen B: \textit{Multi-Domain Feature Extraction}}
+\label{subsec:multi-domain-feature-extraction}
+
+\textit{Multi-Domain Feature Extraction} merupakan komponen inti yang membedakan model ini dari \textit{baseline} XceptionNet. Komponen ini terdiri dari tiga \textit{branch} paralel yang masing-masing mengekstrak fitur dari domain yang berbeda:
+
+\begin{enumerate}
+    \item \textbf{\textit{Spatial Branch}}
+    
+    XceptionNet untuk ekstraksi fitur artefak visual.
+    
+    \item \textbf{\textit{Temporal Branch}}
+    
+    LSTM untuk menganalisis konsistensi antar-\textit{frame} dalam urutan video untuk mendeteksi inkonsistensi gerakan yang menjadi ciri khas \textit{deepfake}.
+    
+    \item \textbf{\textit{Frequency Branch}}
+    
+    \textit{Frequency Branch} dirancang khusus untuk menangkap artefak kompresi yang menjadi tantangan utama pada video terkompresi di media sosial. \textit{Branch} ini menggunakan \textit{Discrete Cosine Transform} (DCT) sebagai \textit{preprocessing} diikuti dengan CNN dangkal.
+\end{enumerate}
+
+\subsection{Komponen C: \textit{Cross-Domain Fusion Module}}
+\label{subsec:cross-domain-fusion}
+
+\textit{Cross-Domain Fusion Module} menggabungkan representasi fitur dari ketiga domain (spasial, temporal, frekuensi) menjadi representasi terpadu untuk klasifikasi.
+
+\begin{enumerate}
+    \item \textbf{\textit{Feature Concatenation}}
+    
+    Ketiga fitur digabungkan.
+    
+    \item \textbf{\textit{Multi-Head Cross-Attention}}
+    
+    Mekanisme \textit{attention} mempelajari bobot relatif dari setiap domain berdasarkan konteks.
+    
+    \item \textbf{\textit{Learned Weights}}
+    
+    Bobot \textit{attention} dipelajari selama \textit{training} untuk memberikan kepentingan yang berbeda pada setiap domain berdasarkan kualitas video (misalnya, bobot frekuensi lebih tinggi untuk video terkompresi).
+\end{enumerate}
+
+\subsection{Komponen D: \textit{Multi-Task Learning Heads}}
+\label{subsec:multi-task-learning}
+
+Model menggunakan pendekatan \textit{Multi-Task Learning} dengan dua \textit{head} untuk meningkatkan generalisasi dan mendukung pembelajaran \textit{fairness}:
+
+\begin{enumerate}
+    \item \textbf{Tugas Utama (\textit{Primary Task})}
+    
+    Klasifikasi biner (\textit{Real/Fake}) untuk deteksi \textit{deepfake}.
+    
+    \item \textbf{Tugas Tambahan (\textit{Auxiliary Task})}
+    
+    Prediksi demografis untuk pembelajaran \textit{fairness}.
+    
+    \item \textbf{Modul Optimisasi \textit{Fairness} (\textit{Fairness Optimization Module})}
+    
+    Modul ini memastikan performa yang seimbang antar kelompok demografis untuk mengatasi masalah bias rasial:
+    \begin{enumerate}[label=\roman*.]
+        \item \textbf{\textit{DAW-FDD Loss} (\textit{Demographic Aware Fairness})}
+        
+        Meminimalkan disparitas \textit{error rate} antar kelompok demografis.
+        
+        \item \textbf{\textit{CVaR Loss} (\textit{Conditional Value-at-Risk})}
+        
+        Memastikan \textit{robustness} terhadap skenario terburuk dengan memfokuskan optimisasi pada grup dengan performa terburuk.
+        
+        \item \textbf{\textit{Adversarial Debiasing}}
+        
+        Mengurangi korelasi antara fitur yang dipelajari dan atribut demografis melalui \textit{adversarial training}.
+    \end{enumerate}
+    
+    \item \textbf{Fungsi \textit{Loss} Gabungan (\textit{Combined Loss Function})}
+    
+    Total fungsi \textit{loss} yang digunakan untuk \textit{training} adalah \textit{weighted sum} dari persamaan (III.1)
+    % \begin{equation}
+    %     L_{total} = L_{bce} + \alpha L_{adv} + \beta L_{DAW-FDD} + \gamma L_{CVaR}
+    % \end{equation}
+    % di mana $L_{bce}$ adalah \textit{Binary Cross-Entropy loss}, $L_{adv}$ adalah \textit{Adversarial loss}, $L_{DAW-FDD}$ adalah \textit{Demographic Aware Fairness loss}, $L_{CVaR}$ adalah \textit{Conditional Value-at-Risk loss}, dan $\alpha$, $\beta$, $\gamma$ adalah \textit{hyperparameters} yang mengontrol kontribusi setiap komponen \textit{loss}.
+\end{enumerate}
+
+\section{Perbandingan Kondisi Saat Ini dengan Solusi yang Diusulkan}
+\label{sec:perbandingan-kondisi}
+
+Berikut adalah perbandingan berdampingan antara model konseptual sistem saat ini dengan model solusi yang diusulkan.
+
+\input{table/Bab IV - Perbandingan-model.tex}
+
+Tabel \ref{tbl:perbandingan-model} menunjukkan perbandingan komprehensif antara XceptionNet sebagai model SOTA \textit{baseline} dengan \textit{Fair \& Efficient Cross-Domain Detector} yang diusulkan. Perbedaan utama terletak pada arsitektur yang digunakan, di mana model yang diusulkan mengadopsi arsitektur multi-\textit{branch} yang mengintegrasikan XceptionNet untuk fitur spasial, LSTM untuk fitur temporal, dan DCT+CNN untuk fitur frekuensi, dibandingkan dengan XceptionNet yang hanya menggunakan satu \textit{backbone} CNN dengan \textit{depthwise separable convolutions}.
+
+Dari aspek domain fitur, XceptionNet hanya mengandalkan fitur spasial dari artefak visual dalam \textit{frame} individual, sementara model yang diusulkan mengekstrak fitur dari tiga domain secara bersamaan (spasial, temporal, dan frekuensi) untuk memberikan cakupan deteksi yang lebih komprehensif. Perbedaan signifikan lainnya adalah pada mekanisme penggabungan fitur, di mana XceptionNet menggunakan pemrosesan aliran tunggal tanpa penggabungan fitur, sedangkan model yang diusulkan menerapkan mekanisme \textit{multi-head cross-attention} untuk penggabungan fitur adaptif yang memberikan bobot berbeda pada setiap domain berdasarkan karakteristik video.
+
+Aspek \textit{fairness} menjadi pembeda krusial antara kedua model. XceptionNet tidak memiliki optimisasi \textit{fairness} dan rentan terhadap bias rasial, sementara model yang diusulkan mengintegrasikan \textit{DAW-FDD} (berbasis \textit{CVaR loss}) dan \textit{adversarial debiasing} untuk memastikan performa yang adil lintas kelompok demografis. Pendekatan pembelajaran juga berbeda, di mana XceptionNet hanya fokus pada tugas tunggal klasifikasi biner (\textit{Real/Fake}), sedangkan model yang diusulkan menggunakan \textit{multi-task learning} dengan tugas utama (klasifikasi \textit{Real/Fake}), tugas tambahan (prediksi demografis), dan optimisasi \textit{fairness}.
+
+Dalam hal \textit{robustness} terhadap kompresi, XceptionNet menunjukkan performa yang moderat dengan penurunan performa signifikan pada video yang mengalami kompresi berat, sementara model yang diusulkan dirancang untuk sangat \textit{robust} dengan fitur frekuensi yang secara khusus mengatasi artefak kompresi. Demikian pula untuk \textit{robustness} terhadap kualitas rendah, XceptionNet mengalami kesulitan pada video beresolusi rendah atau \textit{noisy} karena dilatih pada \textit{dataset} berkualitas tinggi, sedangkan model yang diusulkan menunjukkan performa baik melalui augmentasi data dengan simulasi kompresi, injeksi \textit{noise}, dan sampel \textit{training} berkualitas rendah.
+
+Metrik \textit{fairness} juga menjadi pembeda penting, di mana XceptionNet tidak mengukur atau melaporkan metrik \textit{fairness}, sementara model yang diusulkan secara eksplisit memantau metrik GFPR (\textit{Gap in False Positive Rate}), EFPR (\textit{Equal False Positive Rate}), dan EO (\textit{Equal Odds}) untuk memastikan keadilan dalam deteksi. Secara keseluruhan, model \textit{Fair \& Efficient Cross-Domain Detector} yang diusulkan menawarkan peningkatan signifikan dalam hal \textit{robustness}, \textit{fairness}, dan kemampuan generalisasi dibandingkan dengan model XceptionNet SOTA \textit{baseline}, menjadikannya solusi yang lebih sesuai untuk deteksi \textit{deepfake} pada konten Indonesia yang terkompresi dengan karakteristik demografis yang beragam.

@@ -1,0 +1,57 @@
+{
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{|p{0.05\textwidth}|p{0.38\textwidth}|p{0.12\textwidth}|p{0.12\textwidth}|p{0.12\textwidth}|p{0.10\textwidth}|}
+
+\caption{Identifikasi Risiko}
+\label{tbl:identifikasi-risiko} \\
+\hline
+\textbf{ID} & \textbf{Deskripsi Risiko} & \textbf{Probabi\-litas} & \textbf{Dampak} & \textbf{Tingkat} & \textbf{Kategori} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{ID} & \textbf{Deskripsi Risiko} & \textbf{Probabi\-litas} & \textbf{Dampak} & \textbf{Tingkat} & \textbf{Kategori} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+R-01 & \raggedright \textit{Dataset Imbalance}: Ketimpangan jumlah data antar-ras (misalnya: ras Batak jauh lebih sedikit dibanding Sunda). 
+& Tinggi (0,8) & Sangat Tinggi & CRITICAL & Data \\
+\hline
+
+R-02 & \raggedright \textit{Overfitting} pada \textit{Source Domain}: Gagal generalisasi pada video kompresi rendah atau \textit{cross-domain}. 
+& Sedang (0,5) & Tinggi & HIGH & Generali\-sasi \\
+\hline
+
+R-03 & \raggedright \textit{Resource Constraint}: Memori GPU tidak cukup untuk \textit{batch size} ideal saat \textit{Multi-Task Learning}. 
+& Sedang (0,6) & Sedang & MEDIUM & Infra\-struktur \\
+\hline
+
+R-04 & \raggedright \textit{Loss Conflict}: Komponen \textit{loss} bertentangan, model gagal konvergen. 
+& Sedang (0,5) & Tinggi & HIGH & \textit{Training} \\
+\hline
+
+R-05 & \raggedright \textit{Temporal Overhead}: LSTM pada sekuens panjang memakan memori berlebih. 
+& Sedang (0,4) & Sedang & MEDIUM & Arsi\-tektur \\
+\hline
+
+R-06 & \raggedright \textit{Face Detection Failure}: Gagal \textit{cropping} pada video buram. 
+& Tinggi (0,7) & Sedang & HIGH & \textit{Prepro\-cessing} \\
+\hline
+
+R-07 & \raggedright \textit{Fairness Gap}: Target metrik GFPR/FEO tidak tercapai. 
+& Sedang (0,5) & Tinggi & HIGH & \textit{Fairness} \\
+\hline
+
+R-08 & \raggedright \textit{Data Leakage}: Kebocoran identitas sama di \textit{train} dan \textit{test set}. 
+& Rendah (0,2) & Sangat Tinggi & CRITICAL & Data \\
+\hline
+
+\end{longtable}
+}

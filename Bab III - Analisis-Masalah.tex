@@ -1,24 +1,475 @@
 % ============================================================================================
 % BAB III ANALISIS MASALAH
-% Pembagian subbab tidak rigid dan dapat bervariasi. Bab ini minimal berisi analisis kebutuhan
-% fungsional dan nonfungsional, analisis berbagai alternatif solusi yang dapat ditawarkan, dan
-% metode pemilihan solusi yang diusulkan.
 % ============================================================================================
 \chapter{ANALISIS MASALAH}
 \label{chap:analisis-masalah}
+
 \section{Analisis Kondisi Saat Ini}
-Menurut \textcite{laudon2020}, gambarkan terlebih dahulu model konseptual sistem yang ada saat ini. Model konseptual ini berisi berbagai komponen atau subsitem dan interaksi antarsubsistem tersebut. Setelah itu, berikan penjelasan tentang masalah yang ada pada sistem tersebut. Paragraf berikut berisi contoh penjabaran masalah sistem informasi fasilitas kesehatan untuk pasien \autocite{pressman2019}. 
+\label{sec:analisis-kondisi-saat-ini}
+
+\subsection{Model Konseptual Sistem Deteksi \textit{Deepfake} yang Ada}
+\label{subsec:model-konseptual-sistem-saat-ini}
+
+XceptionNet merupakan salah satu arsitektur CNN yang paling banyak digunakan sebagai \textit{baseline} atau \textit{benchmark state-of-the-art} (SOTA) dalam deteksi \textit{deepfake} video \autocite{khan2024comparative}. Performa XceptionNet-c23 dan XceptionNet-c40 (dilatih pada FF dengan \textit{compression level} berbeda) menunjukkan stabilitas yang lebih baik dibanding model lain ketika evaluasi dilakukan pada level kompresi yang berbeda dari \textit{training}. Ini menunjukkan bahwa XceptionNet lebih \textit{robust} terhadap variasi kompresi \autocite{li2020celebdf, yan2023deepfakebench}.
+
+XceptionNet merupakan arsitektur yang efisien dalam hal parameter dengan menggunakan \textit{depthwise separable convolutions} sebagai pengganti modul Inception, sambil mencapai peningkatan performa yang signifikan \autocite{edwards2024review}. Berikut model konseptual model XceptionNet dapat dilihat pada Gambar \ref{fig:model-konseptual-xceptionnet}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{image/gambar1.png}
+    \caption{Model konseptual XceptionNet}
+    \label{fig:model-konseptual-xceptionnet}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/gambar2.png}
+    \caption{\textit{Entry, Middle}, dan \textit{Exit Flow} XceptionNet \autocite{baciak2020deepfake}}
+    \label{fig:entry-middle-exit-flow}
+\end{figure}
+
+Gambar \ref{fig:model-konseptual-xceptionnet} menggambarkan alur kerja lengkap dan \ref{fig:entry-middle-exit-flow} menggambarkan alur kerja \textit{Entry Flow}, \textit{Middle Flow}, dan \textit{Exit Flow} dari deteksi \textit{deepfake} menggunakan XceptionNet. Prosesnya dimulai dengan input berupa video. Sistem terlebih dahulu mengekstrak \textit{frame-frame} individual dari video tersebut. Sistem kemudian melakukan deteksi dan \textit{cropping} wajah untuk fokus pada area yang paling relevan bagi deteksi manipulasi. Setelah \textit{preprocessing}, gambar di-\textit{resize} ke ukuran standar 299×299 piksel dan nilai pikselnya dinormalisasi.
+
+Data kemudian memasuki \textit{Entry Flow} yang terdiri dari dua lapisan konvolusi standar diikuti oleh beberapa lapisan \textit{depthwise separable convolution} dengan jumlah filter yang meningkat (128, 256, 728). Lapisan-lapisan ini berfungsi mengekstrak fitur-fitur visual dasar hingga menengah dari gambar.
+
+Pada \textit{Middle Flow}, fitur-fitur tersebut diproses lebih dalam melalui 8 kali repetisi \textit{depthwise separable convolution} dengan 728 filter. Bagian ini adalah inti dari ekstraksi fitur \textit{deep learning} yang menangkap pola-pola kompleks dan halus yang mengindikasikan manipulasi \textit{deepfake}.
+
+\textit{Exit Flow} kemudian memproses fitur-fitur ini lebih lanjut dengan \textit{depthwise separable convolution} yang semakin dalam (728, 1024, 1536, 2048 filter). \textit{Global Average Pooling} merangkum semua informasi spasial menjadi representasi vektor tunggal.
+
+Kemudian diklasifikasikan oleh \textit{fully connected layer} dengan fungsi aktivasi \textit{sigmoid} atau \textit{softmax}. Jika probabilitas output lebih dari 0,5, gambar diklasifikasikan sebagai \textit{deepfake}; jika tidak, diklasifikasikan sebagai asli.
+
+Sistem menggunakan \textit{majority voting} dari semua \textit{frame} yang dianalisis untuk menentukan klasifikasi akhir video secara keseluruhan. Pendekatan ini memberikan keputusan yang lebih \textit{robust} dengan mempertimbangkan konsistensi prediksi di seluruh \textit{frame} video.
+
+\subsection{Masalah pada Sistem yang Ada}
+\label{subsec:masalah-sistem-saat-ini}
+
+Meskipun XceptionNet dan model SOTA lainnya menunjukkan performa tinggi pada \textit{dataset benchmark}, terdapat beberapa masalah signifikan yang membatasi efektivitas mereka dalam skenario dunia nyata:
+
+\begin{enumerate}[label=\Alph*.]
+    \item \textbf{Masalah Generalisasi Lintas \textit{Dataset} (\textit{Cross-Dataset})}
+    
+    Menurut Kaur dkk., sebagian besar metode deteksi \textit{deepfake} saat ini mengalami masalah \textit{overfitting} pada data pelatihan dan kurangnya generalisasi di berbagai \textit{dataset} dan model generatif \autocite{kaur2024deepfake}. Akibatnya, algoritma deteksi yang ada tidak dapat melakukan generalisasi dengan baik di seluruh \textit{dataset} maupun jenis \textit{deepfake} baru. Selain itu, banyak teknik deteksi yang diusulkan dibangun di sekitar pembelajaran yang diawasi, yang kemungkinan hanya akan bekerja lebih baik pada \textit{dataset} mereka sendiri.
+    
+    \item \textbf{Performa Buruk pada Konten Berkualitas Rendah dan Terkompresi}
+    
+    Teknik berbasis visual cenderung berkinerja baik pada video resolusi tinggi tetapi kesulitan ketika diterapkan pada konten berkualitas rendah, di mana artefak kompresi dan oklusi menutupi anomali visual yang diandalkan model \autocite{alrashoud2025deepfake}. Kinerja deteksi terdegradasi secara signifikan dalam skenario yang melibatkan media terkompresi atau ter-okklusi. Alrashoud dkk. juga menyoroti bahwa sebagian besar \textit{dataset} publik didominasi oleh video resolusi tinggi yang dibuat dalam lingkungan terkontrol, sehingga gagal mewakili kompleksitas dan variabilitas \textit{deepfake} di dunia nyata.
+    
+    \item \textbf{Bias Rasial dan Ketidakadilan (\textit{Unfairness})}
+    
+    Risiko meningkatkan bias terhadap atribut tertentu, termasuk etnis, gender, dan usia, memiliki konsekuensi nyata yang dapat menyebabkan profil rasial dan diskriminasi jika digunakan dalam aplikasi dunia nyata \autocite{kaur2024deepfake}. Kemampuan model dalam melakukan generalisasi pada data yang tidak terlihat menjadi tantangan yang lebih besar ketika kualitas dan ukuran data terbatas.
+    
+    \item \textbf{Keterbatasan Fitur Spasial}
+    
+    Model CNN tradisional seperti XceptionNet terutama fokus pada fitur spasial dari \textit{frame} individual dan tidak secara eksplisit memanfaatkan informasi temporal dan frekuensi \autocite{khan2024comparative}. Sementara itu, Kaur dkk. mencatat bahwa meskipun fitur spasial efektif untuk mendeteksi artefak visual, pendekatan ini mungkin melewatkan inkonsistensi temporal antar \textit{frame} dan artefak yang tersembunyi dalam domain frekuensi \autocite{kaur2024deepfake}. Oleh karena itu, pendekatan yang hanya bergantung pada analisis spasial rentan terhadap teknik \textit{deepfake} canggih yang mampu meminimalkan artefak visual.
+    
+    \item \textbf{Kurangnya Standardisasi Evaluasi}
+    
+    Tidak adanya pendekatan terstruktur dan seragam untuk mengevaluasi metode deteksi \textit{deepfake} masih menjadi kendala, di mana diperlukan pendekatan yang konsisten untuk \textit{benchmarking} terhadap teknik SOTA lainnya \autocite{kaur2024deepfake}. Metrik evaluasi yang dilaporkan terkadang \textit{over-inflated} dan tidak secara jelas mencerminkan cara model dilatih atau dievaluasi, yang pada gilirannya menyebabkan inkonsistensi dalam penelitian yang ada.
+\end{enumerate}
+
 \section{Analisis Kebutuhan}
-\lipsum[4]
+\label{sec:analisis-kebutuhan}
+
 \subsection{Identifikasi Masalah Pengguna}
-\lipsum[5]
+\label{subsec:identifikasi-masalah-pengguna}
+
+Berdasarkan analisis kondisi saat ini dan \textit{research gap} yang telah diidentifikasi, berikut adalah masalah utama yang dihadapi pengguna dalam deteksi \textit{deepfake} video konten Indonesia:
+
+\textbf{Masalah 1: Ketidakmampuan Mendeteksi \textit{Deepfake} pada Konten Media Sosial Indonesia}
+
+Platform media sosial di Indonesia seperti Instagram, TikTok, dan WhatsApp sering menggunakan \textit{aggressive compression} yang menghasilkan konten berkualitas rendah. Sistem deteksi saat ini tidak \textit{robust} terhadap variasi kompresi yang umum di platform Indonesia.
+
+\textit{Dampak:} Pengguna Indonesia tidak terlindungi dari penyebaran konten \textit{deepfake} di media sosial, yang dapat menyebabkan misinformasi, manipulasi politik, dan kerusakan reputasi.
+
+\textbf{Masalah 2: \textit{False Negative Rate} Tinggi pada Video Kualitas Rendah}
+
+Dalam konteks Indonesia, di mana banyak konten dibuat dan disebarkan melalui perangkat \textit{mobile} dengan kualitas kamera terbatas dan \textit{bandwidth} internet rendah, \textit{false negative rate} yang tinggi menjadi masalah serius.
+
+\textit{Dampak:} \textit{Deepfake} berbahaya dapat lolos dari deteksi dan menyebar luas sebelum teridentifikasi, menyebabkan kerugian sosial dan ekonomi.
+
+\textbf{Masalah 3: Bias Demografis dalam Deteksi}
+
+Model saat ini mengalami bias terhadap wajah non-Kaukasia. Untuk populasi Indonesia dengan karakteristik wajah Asia, sistem deteksi mengalami penurunan akurasi yang signifikan.
+
+\textit{Dampak:} Sistem deteksi yang di-\textit{deploy} untuk konten Indonesia memberikan hasil yang tidak akurat dan tidak dapat diandalkan, menyebabkan \textit{false positives} (konten asli diklasifikasi sebagai palsu) atau \textit{false negatives} (\textit{deepfake} tidak terdeteksi).
+
+Pengguna sistem ini adalah masyarakat terpengaruh \textit{deepfake} dan peneliti lain di bidang deteksi \textit{deepfake}. Masalah yang dihadapi oleh para pengguna adalah:
+
+\begin{enumerate}
+    \item Masyarakat terpengaruh \textit{deepfake}
+    \begin{enumerate}[label=\Alph*.]
+        \item Membutuhkan model atau alat deteksi \textit{deepfake} yang memiliki akurasi tinggi dalam mendeteksi video \textit{deepfake} konten Indonesia.
+        \item Membutuhkan model atau alat deteksi \textit{deepfake} yang \textit{robust} dalam mendeteksi video \textit{deepfake} terkompresi atau \textit{low quality}.
+    \end{enumerate}
+    \item Peneliti lainnya
+    \begin{enumerate}[label=\Alph*.]
+        \item Peneliti tidak memiliki \textit{benchmark} model deteksi \textit{deepfake} yang berfokus pada konten Indonesia berkualitas rendah atau terkompresi.
+    \end{enumerate}
+\end{enumerate}
+
+Untuk mencari solusi atas masalah-masalah tersebut, perlu disusun kebutuhan fungsional dan nonfungsional sistem yang diperlukan. Subbab berikut menjabarkan kebutuhan-kebutuhan tersebut.
+
 \subsection{Kebutuhan Fungsional}
-\lipsum[6]
+\label{subsec:kebutuhan-fungsional}
+
+Berdasarkan identifikasi masalah pengguna, kebutuhan fungsional sistem deteksi \textit{deepfake} untuk konten Indonesia adalah sebagai berikut:
+
+\input{table/Bab III - FR.tex}
+
+Tabel \ref{tbl:kebutuhan-fungsional} menunjukkan bahwa terdapat 7 kebutuhan dengan prioritas tinggi yang harus dipenuhi sistem, meliputi kemampuan deteksi \textit{deepfake} video (FR-01), deteksi konten Indonesia (FR-02), \textit{robustness} terhadap kompresi (FR-03), \textit{fairness} antar demografis (FR-04), \textit{multi-domain feature extraction} (FR-05), \textit{cross-dataset generalization} (FR-07), dan klasifikasi \textit{Real/Fake} (FR-11).
+
 \subsection{Kebutuhan Nonfungsional}
-\lipsum[7]
+\label{subsec:kebutuhan-nonfungsional}
+
+Kebutuhan nonfungsional yang harus dipenuhi sistem adalah sebagai berikut:
+
+\input{table/Bab III - NFR.tex}
+
+Tabel \ref{tbl:kebutuhan-nonfungsional} mengidentifikasi kebutuhan nonfungsional sistem yang mencakup aspek kinerja, keandalan, dan kemudahan penggunaan. Metrik-metrik ini akan digunakan sebagai kriteria evaluasi keberhasilan model pada tahap pengujian.
 
 \section{Analisis Pemilihan Solusi}
+\label{sec:analisis-pemilihan-solusi}
+
+Untuk menentukan solusi terbaik yang sesuai dengan fokus penelitian, perlu dilakukan analisis sistematis terhadap berbagai alternatif solusi yang tersedia. Proses pemilihan solusi ini sangat krusial karena akan menentukan arah pengembangan model deteksi \textit{deepfake} yang akan diimplementasikan. Dalam konteks penelitian ini, terdapat beberapa pendekatan arsitektur yang dapat dipertimbangkan, masing-masing dengan kelebihan dan kekurangan tersendiri dalam mengatasi masalah deteksi \textit{deepfake} pada konten Indonesia yang terkompresi.
+
+Analisis pemilihan solusi dilakukan dengan menggunakan metode \textit{Analytical Hierarchy Process} (AHP) yang memungkinkan evaluasi objektif berdasarkan kriteria-kriteria yang telah ditetapkan sesuai dengan kebutuhan penelitian. Kriteria evaluasi mencakup aspek \textit{robustness} pada konten terkompresi, \textit{fairness} terhadap bias rasial, akurasi deteksi, kompleksitas komputasi, dan kelayakan implementasi. Melalui proses analisis ini, diharapkan dapat diperoleh solusi optimal yang tidak hanya unggul secara teknis tetapi juga feasibel untuk diimplementasikan dalam konteks tugas akhir.
+
 \subsection{Alternatif Solusi}
-\lipsum[8]
+\label{subsec:alternatif-solusi}
+
+Berdasarkan analisis masalah dan kebutuhan yang telah diidentifikasi, berikut adalah alternatif solusi yang dapat dipertimbangkan.
+
+\textbf{Alternatif 1: \textit{Multi-Domain Cross-Attention Deepfake Detector}}
+
+\textit{Deskripsi:} Alternatif ini mengintegrasikan fitur dari tiga domain berbeda (spasial, temporal, dan frekuensi) menggunakan mekanisme \textit{cross-attention} untuk deteksi \textit{deepfake} yang lebih \textit{robust}. Model ini dirancang untuk menangkap artefak manipulasi dari berbagai perspektif, meningkatkan kemampuan deteksi pada video berkualitas rendah dan terkompresi.
+
+\textit{Arsitektur:}
+
+\begin{enumerate}
+    \item \textit{Spatial Branch}: XceptionNet untuk ekstraksi fitur spasial dari \textit{frame} individual
+    \item \textit{Temporal Branch}: \textit{Temporal Transformer} untuk ekstraksi fitur temporal antar \textit{frame}
+    \item \textit{Frequency Branch}: DCT (\textit{Discrete Cosine Transform}) + CNN untuk ekstraksi fitur frekuensi
+    \item \textit{Cross-Attention Module}: \textit{Multi-head cross-attention} untuk fusi fitur antar domain
+    \item \textit{Classification Head}: MLP dengan \textit{dropout} untuk klasifikasi akhir \textit{Real/Fake}
+\end{enumerate}
+
+\textit{Cara Kerja:}
+
+\begin{enumerate}
+    \item Input video dikonversi menjadi \textit{frame sequence}
+    \item Setiap \textit{frame} diproses oleh tiga \textit{branch} secara paralel:
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Spatial Branch}: Ekstraksi fitur visual (tekstur, artefak \textit{blending}, inkonsistensi pencahayaan)
+        \item \textit{Temporal Branch}: Ekstraksi fitur temporal (inkonsistensi gerakan, \textit{frame-to-frame artifacts})
+        \item \textit{Frequency Branch}: Konversi ke domain frekuensi dengan DCT, ekstraksi pola frekuensi abnormal
+    \end{enumerate}
+    \item Fitur dari ketiga domain di-\textit{align} dan di-\textit{fuse} menggunakan mekanisme \textit{cross-attention}
+    \item \textit{Cross-attention} mempelajari \textit{weighted importance} dari setiap domain untuk setiap sampel
+    \item \textit{Fused features} diproses oleh \textit{classification head} untuk prediksi akhir
+    \item Output: Skor probabilitas dan klasifikasi biner (\textit{Real/Fake})
+\end{enumerate}
+
+\textit{Kelebihan:}
+
+\begin{enumerate}
+    \item \textit{Robust} terhadap kompresi: Fitur frekuensi dan temporal dapat mendeteksi artefak yang hilang dalam domain spasial akibat kompresi
+    \item Deteksi multi-perspektif: Menggabungkan tiga perspektif berbeda meningkatkan cakupan deteksi
+    \item Fusi adaptif: Mekanisme \textit{cross-attention} secara adaptif membobot pentingnya setiap domain berdasarkan karakteristik video
+    \item Performa \textit{state-of-the-art}: Berpotensi mencapai akurasi tinggi pada berbagai \textit{dataset}
+    \item Deteksi \textit{deepfake} canggih: Mampu mendeteksi \textit{deepfake} yang sangat realistik dengan memanfaatkan petunjuk berganda
+\end{enumerate}
+
+\textit{Kekurangan:}
+
+\begin{enumerate}
+    \item Kompleksitas tinggi: Arsitektur yang kompleks memerlukan sumber daya komputasi yang signifikan
+    \item Waktu \textit{training} lama: \textit{Multiple branches} memerlukan waktu \textit{training} yang lebih lama
+    \item \textit{Memory intensive}: Memproses tiga domain secara paralel memerlukan memori yang besar
+    \item Risiko \textit{overfitting}: Model kompleks rentan terhadap \textit{overfitting} jika data \textit{training} terbatas
+    \item Tidak fokus pada \textit{fairness}: Tidak secara eksplisit dapat mengatasi bias rasial
+\end{enumerate}
+
+\textit{Feasibility:}
+
+\begin{enumerate}
+    \item Kompleksitas Implementasi: Sedang-Tinggi
+    \item Kebutuhan Sumber Daya: Tinggi
+    \item Biaya: Sedang-Tinggi (komputasi \textit{cloud} untuk \textit{training})
+    \item \textit{Scalability}: Sedang (memerlukan optimisasi untuk \textit{deployment})
+\end{enumerate}
+
+\textit{Kesesuaian dengan FR dan NFR:}
+
+\begin{enumerate}
+    \item Sesuai: FR-01, FR-03, FR-05, FR-06
+    \item Sesuai: NFR-01, NFR-02, NFR-05, NFR-06
+\end{enumerate}
+
+\textbf{Alternatif 2: \textit{Fairness-Driven Spatiotemporal Detector}}
+
+\textit{Deskripsi:} Alternatif ini menambahkan modul \textit{fairness-driven} pada arsitektur multimodal CNN + \textit{Transformer} untuk mengatasi bias rasial dan memastikan performa yang seimbang antar kelompok demografis. Model ini mengintegrasikan \textit{fairness loss} dan penyeimbangan data untuk mengurangi diskriminasi algoritmik.
+
+\textit{Arsitektur:}
+
+\begin{enumerate}
+    \item \textit{Backbone}: XceptionNet untuk fitur spasial
+    \item Modul Temporal: \textit{Temporal Transformer} untuk fitur temporal
+    \item Modul \textit{Fairness}: \textit{Multi-task learning} dengan \textit{dual heads} (\textit{Real/Fake} dan Demografis)
+    \item \textit{Fairness Loss}: \textit{DAW-FDD (Demographic Aware Fairness) loss} (berbasis CVaR)
+    \item Penyeimbangan Data: Generasi data sintetis untuk menyeimbangkan distribusi demografis
+\end{enumerate}
+
+\textit{Cara Kerja:}
+
+\begin{enumerate}
+    \item Input video diproses untuk ekstraksi fitur spasial (EfficientNet) dan \textit{Temporal Transformer}.
+    \item Model dilatih dengan \textit{multi-task learning}:
+    \begin{enumerate}[label=\Alph*.]
+        \item Tugas 1: Klasifikasi biner (\textit{Real/Fake})
+        \item Tugas 2: Prediksi demografis (ras, gender, usia) - tugas tambahan
+    \end{enumerate}
+    \item \textit{Fairness loss} ditambahkan untuk meminimalkan disparitas performa antar grup:
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{DAW-FDD loss}: Menyeimbangkan performa antar ras
+        \item \textit{CVaR loss}: \textit{Conditional Value-at-Risk} yang fokus \textit{training} pada kesalahan terburuk
+        \item \textit{Adversarial debiasing} digunakan untuk mengurangi korelasi antara fitur dan atribut demografis
+    \end{enumerate}
+    \item Evaluasi dengan metrik \textit{fairness}: GFPR, EFPR, EO
+    \item Output: Prediksi \textit{Real/Fake} dengan skor kepercayaan yang adil lintas demografis
+\end{enumerate}
+
+\textit{Kelebihan:}
+
+\begin{enumerate}
+    \item \textit{Fairness} terjamin: Performa seimbang antar kelompok demografis
+    \item Mengurangi bias sistematis: \textit{Fairness loss} dan \textit{adversarial debiasing} mengurangi bias algoritmik
+    \item Evaluasi \textit{benchmark} jelas: DeepfakeBench menyediakan evaluasi \textit{fairness} yang komprehensif
+    \item Modular: Modul \textit{fairness} dapat diintegrasikan ke model lain
+    \item Etis dan bertanggung jawab: Cocok untuk aplikasi yang memerlukan \textit{fairness} dan non-diskriminasi
+\end{enumerate}
+
+\textit{Kekurangan:}
+
+\begin{enumerate}
+    \item \textit{Trade-off} akurasi-\textit{fairness}: Mungkin ada penurunan akurasi keseluruhan untuk mencapai \textit{fairness}
+    \item Memerlukan data demografis: Memerlukan label demografis atau penyeimbangan sintetis
+    \item Kompleksitas \textit{training}: \textit{Fairness loss} dan \textit{multi-task learning} menambah kompleksitas
+    \item Tidak fokus pada \textit{robustness} kompresi: Tidak menggunakan fitur frekuensi
+    \item \textit{Tuning} sensitif: \textit{Hyperparameter fairness loss} perlu di-\textit{tune} dengan hati-hati
+\end{enumerate}
+
+\textit{Feasibility:}
+
+\begin{enumerate}
+    \item Kompleksitas Implementasi: Sedang-Tinggi
+    \item Kebutuhan Sumber Daya: Sedang-Tinggi
+    \item Biaya: Sedang (komputasi \textit{cloud} dan pelabelan data)
+    \item \textit{Scalability}: Sedang
+\end{enumerate}
+
+\textit{Kesesuaian dengan FR dan NFR:}
+
+\begin{enumerate}
+    \item Sesuai: FR-01, FR-02, FR-04, FR-05, FR-06, FR-07
+    \item Sesuai: NFR-01, NFR-03, NFR-04, NFR-06
+\end{enumerate}
+
+\textbf{Alternatif 3: \textit{Fair \& Efficient Cross-Domain Deepfake Detector}}
+
+\textit{Deskripsi:} Alternatif ini menggabungkan kekuatan \textit{multi-domain feature extraction} (spasial, temporal, frekuensi) dari Alternatif 1 dan pembelajaran berbasis \textit{fairness} dari Alternatif 2, dalam sebuah arsitektur yang \textit{feasible} secara komputasi dan \textit{deployment}. Model ini menyeimbangkan performa, \textit{fairness} antar ras, dan efisiensi untuk mengatasi tantangan bias dan \textit{robust} terhadap kualitas rendah serta kompresi.
+
+\textit{Arsitektur:}
+
+\begin{enumerate}
+    \item \textit{Spatial Branch}: XceptionNet untuk artefak detail wajah
+    \item \textit{Temporal Branch}: LSTM ringan untuk anomali sekuens \textit{frame}
+    \item \textit{Frequency Branch}: \textit{Preprocessing} DCT + CNN dangkal untuk fitur frekuensi
+    \item Fusi \textit{Cross-Domain}: Menggabungkan 3 fitur dalam dimensi yang sama
+    \item \textit{Multi-Task Heads}:
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Head} 1: Klasifikasi Biner (\textit{Real/Fake})
+        \item \textit{Head} 2: Prediksi Demografis (tugas tambahan untuk \textit{fairness})
+        \item \textit{Fairness Loss}: \textit{Loss} klasifikasi gabungan + DAW-FDD + CVaR + \textit{Bias Adversarial fairness loss}
+    \end{enumerate}
+    \item Optimisasi: \textit{Mixed precision training}, akumulasi gradien untuk efisiensi
+\end{enumerate}
+
+\textit{Cara Kerja:}
+
+\begin{enumerate}
+    \item Input video
+    \item Ekstraksi Fitur \textit{Multi-Domain}:
+    \begin{enumerate}[label=\Alph*.]
+        \item Spasial: XceptionNet mengekstrak fitur visual dari \textit{face crops} (artefak \textit{blending}, tekstur, pencahayaan)
+        \item Temporal: LSTM menganalisis sekuens \textit{frame} untuk inkonsistensi gerakan
+        \item Frekuensi: Transformasi DCT + CNN dangkal untuk menangkap pola frekuensi abnormal
+    \end{enumerate}
+    \item Fusi \textit{Cross-Domain}:
+    \begin{enumerate}[label=\Alph*.]
+        \item Fitur dari ketiga domain digabungkan
+        \item Mekanisme \textit{attention} mempelajari \textit{weighted importance} dari setiap domain
+    \end{enumerate}
+    \item \textit{Multi-Task Learning}:
+    \begin{enumerate}[label=\Alph*.]
+        \item Tugas 1 (Utama): Klasifikasi biner (\textit{Real/Fake}) dengan \textit{Binary Cross-Entropy loss} ($L_{bce}$​)
+        \item Tugas 2 (Tambahan): Prediksi demografis (ras, gender) dengan \textit{Multi-Class Cross-Entropy loss}
+        \item Tugas 3 (Optimisasi \textit{Fairness}):
+        \begin{enumerate}[label=\roman*.]
+            \item \textit{DAW-FDD Loss}: Meminimalkan disparitas \textit{error rate} antar grup demografi
+            \item \textit{CVaR Loss}: \textit{Conditional Value-at-Risk} untuk \textit{robustness} terhadap skenario terburuk
+            \item \textit{Adversarial debiasing} untuk mengurangi hubungan antara fitur dan demografi
+        \end{enumerate}
+        \item \textit{Combined loss}:
+        \begin{equation}
+            L_{total} = L_{bce} + \alpha L_{adv} + \beta L_{DAW-FDD} + \gamma L_{CVaR}
+            \label{eq:combined-loss}
+        \end{equation}
+        di mana $L_{bce}$ adalah \textit{Binary Cross-Entropy loss}, $L_{adv}$ adalah \textit{Adversarial loss}, $L_{DAW-FDD}$ adalah \textit{Demographic Aware Fairness loss}, $L_{CVaR}$ adalah \textit{Conditional Value-at-Risk loss}, dan $\alpha$, $\beta$, $\gamma$ adalah \textit{hyperparameters} yang mengontrol kontribusi setiap komponen \textit{loss}.
+    \end{enumerate}
+    \item Evaluasi dengan metrik \textit{fairness}: GFPR, EFPR, EO
+    \item Output: Prediksi \textit{Real/Fake} dengan skor kepercayaan yang adil lintas demografis
+\end{enumerate}
+
+\textit{Kelebihan:}
+
+\begin{enumerate}
+    \item \textit{Robust Multi-Domain}: Deteksi kuat pada kualitas rendah dan video dengan kompresi berat berkat gabungan fitur frekuensi, spasial, dan temporal
+    \item \textit{Fairness} Terjamin: Kombinasi \textit{fairness-aware loss} (DAW-FDD/CVaR) dan penyeimbangan sintetis menekan bias antar ras/gender, menjaga kinerja konsisten pada semua grup demografi
+    \item Dapat Digeneralisasi: \textit{Multi-task learning} dan fitur \textit{cross-domain} meningkatkan generalisasi ke domain baru dan data yang tidak terlihat
+    \item \textit{Scalable}: Mudah dilatih ulang/\textit{finetune} untuk konten Indonesia dengan data baru
+    \item Performa Seimbang: Menyeimbangkan akurasi, \textit{fairness}, dan \textit{robustness}
+\end{enumerate}
+
+\textit{Kekurangan:}
+
+\begin{enumerate}
+    \item \textit{Trade-off Fairness-Accuracy}: Mungkin ada penurunan akurasi maksimal untuk mencapai \textit{fairness} yang optimal
+    \item Label Demografis Diperlukan: Memerlukan anotasi demografis untuk \textit{training fairness module} (dapat diatasi dengan data sintetis)
+    \item \textit{Tuning} Kompleks: \textit{Hyperparameter fairness loss} dan bobot \textit{multi-task} perlu di-\textit{tune} dengan hati-hati
+    \item Desain Fusi Kritis: Desain mekanisme fusi harus optimal agar setiap domain berkontribusi seimbang
+    \item Kualitas Data Sintetis: Kualitas data sintetis untuk penyeimbangan memengaruhi performa \textit{fairness}
+\end{enumerate}
+
+\textit{Feasibility:}
+
+\begin{enumerate}
+    \item Kompleksitas Implementasi: Tinggi
+    \item Kebutuhan Sumber Daya: Sedang - Tinggi
+    \item Waktu Pengembangan: 2,5-3 bulan
+    \item Biaya: Sedang (biaya komputasi \textit{cloud} yang wajar, dapat menggunakan \textit{free tier} untuk pembuatan prototipe)
+    \item \textit{Scalability}: Tinggi (arsitektur efisien, mudah untuk di-\textit{scale})
+\end{enumerate}
+
+\textit{Kesesuaian dengan FR dan NFR:}
+
+\begin{enumerate}
+    \item Sesuai: FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07
+    \item Sesuai: NFR-01, NFR-02, NFR-03, NFR-05, NFR-06
+\end{enumerate}
+
 \subsection{Analisis Penentuan Solusi}
-\lipsum[9]
+\label{subsec:analisis-penentuan-solusi}
+
+Untuk menentukan solusi terbaik sesuai dengan fokus penelitian, dilakukan analisis menggunakan \textit{Analytical Hierarchy Process} (AHP).
+
+\textbf{Tahap 1: Penetapan Kriteria dengan Bobot Sesuai Fokus}
+
+Berdasarkan fokus penelitian yang telah ditetapkan, kriteria dan bobot adalah sebagai berikut.
+
+\input{table/Bab III - Kriteria-AHP.tex}
+
+Tabel \ref{tbl:kriteria-ahp} menunjukkan lima kriteria yang digunakan untuk mengevaluasi alternatif solusi. Kriteria C1 (\textit{Robustness} pada Konten Terkompresi) mengukur kemampuan model mendeteksi \textit{deepfake} pada berbagai tingkat kompresi, yang relevan dengan masalah utama pada konten media sosial Indonesia. Kriteria C2 (\textit{Fairness}/Bias Rasial) mengevaluasi keseimbangan performa model antar kelompok demografis untuk mengatasi masalah bias pada \textit{dataset} yang didominasi ras Kaukasia. Kriteria C3 (Akurasi Deteksi) merupakan metrik fundamental dalam mengukur kemampuan klasifikasi. Kriteria C4 (Kompleksitas Komputasi) mempertimbangkan efisiensi sumber daya, sementara C5 (\textit{Feasibility} Implementasi) menilai kemudahan dan kelayakan pengembangan dalam konteks tugas akhir.
+
+\textbf{Matriks Perbandingan Berpasangan Kriteria:}
+Matriks dibuat dengan skala 1-9:
+\begin{enumerate}[label=\Alph*.]
+    \item 1 = Sama penting
+    \item 3 = Sedikit lebih penting
+    \item 5 = Lebih penting
+    \item 7 = Sangat penting
+    \item 9 = Mutlak lebih penting
+\end{enumerate}
+
+\input{table/Bab III - Perbandingan-kriteria.tex}
+
+Tabel \ref{tbl:perbandingan-kriteria} menunjukkan bahwa Akurasi Deteksi (C3) dinilai 3× lebih penting dibandingkan \textit{Robustness} (C1), 5× lebih penting dibandingkan \textit{Fairness} (C2), 7× lebih penting dibandingkan Kompleksitas Komputasi (C4), dan 5× lebih penting dibandingkan \textit{Feasibility} (C5). Penilaian ini mencerminkan prioritas utama penelitian yang berfokus pada kemampuan deteksi yang akurat, diikuti oleh ketahanan terhadap kompresi dan keadilan antar demografis.
+
+\textbf{Hasil Perhitungan Bobot Kriteria:}
+
+\input{table/Bab III - Pembobotan-kriteria.tex}
+
+Tabel \ref{tbl:pembobotan-kriteria} menunjukkan bahwa \textit{Consistency Ratio} (CR): 0,0284 dengan interpretasi:
+
+\begin{enumerate}
+    \item Akurasi Deteksi (49,71\%) menjadi kriteria paling penting, sesuai dengan tujuan utama sistem
+    \item \textit{Robustness} pada Konten Terkompresi (24,54\%) menjadi prioritas kedua, penting untuk aplikasi dunia nyata
+    \item \textit{Fairness} dan \textit{Feasibility} (10,53\% masing-masing) memiliki bobot yang sama, seimbang antara pertimbangan etis dan implementasi praktis
+    \item Kompleksitas Komputasi (4,69\%) memiliki bobot terendah, karena \textit{trade-off} untuk performa lebih dapat diterima
+\end{enumerate}
+
+\textbf{Tahap 2: Penilaian Alternatif terhadap Setiap Kriteria}
+
+Setiap alternatif solusi dinilai terhadap setiap kriteria menggunakan matriks perbandingan berpasangan.
+
+\textbf{C1: \textit{Robustness} pada Konten Terkompresi}
+
+Berikut perbandingan nilai setiap alternatif pada kriteria 1.
+
+\input{table/Bab III - Perbandingan-alt-kriteria-1.tex}
+
+Berdasarkan Tabel \ref{tbl:perbandingan-alt-kriteria1}, Alternatif 3 dinilai 3× lebih unggul dibandingkan Alternatif 1 dan 5× lebih unggul dibandingkan Alternatif 2 dalam hal \textit{robustness} terhadap kompresi. Keunggulan ini disebabkan oleh adanya \textit{Frequency Branch} dengan DCT yang secara spesifik dirancang untuk mendeteksi artefak kompresi yang sering muncul pada video di media sosial.
+
+\textbf{C2: \textit{Fairness} (Bias Rasial)}
+
+Berikut perbandingan nilai setiap alternatif pada kriteria 2.
+
+\input{table/Bab III - Perbandingan-alt-kriteria-2.tex}
+
+Tabel \ref{tbl:perbandingan-alt-kriteria2} menunjukkan bahwa Alternatif 3 sangat unggul dalam aspek \textit{fairness}, dinilai 3× lebih baik dari Alternatif 1 dan 7× lebih baik dari Alternatif 2. Keunggulan ini didukung oleh kombinasi \textit{DAW-FDD Loss} dan \textit{CVaR Loss} yang secara eksplisit dirancang untuk meminimalkan disparitas performa antar kelompok demografis.
+
+\textbf{C3: Akurasi Deteksi}
+
+Berikut perbandingan nilai setiap alternatif pada kriteria 3.
+
+\input{table/Bab III - Perbandingan-alt-kriteria-3.tex}
+
+Tabel \ref{tbl:perbandingan-alt-kriteria3} menunjukkan bahwa Alternatif 3 dinilai unggul dalam hal akurasi deteksi dibandingkan kedua alternatif lainnya. Ekstraksi fitur \textit{multi-domain} yang mengintegrasikan fitur spasial, temporal, dan frekuensi memberikan representasi yang lebih komprehensif untuk klasifikasi \textit{deepfake}.
+
+\textbf{C4: Kompleksitas Komputasi (Inversi: semakin rendah semakin baik)}
+
+Berikut perbandingan nilai setiap alternatif pada kriteria 4.
+
+\input{table/Bab III - Perbandingan-alt-kriteria-4.tex}
+
+Tabel \ref{tbl:perbandingan-alt-kriteria4} menunjukkan bahwa Alternatif 1 memiliki kompleksitas komputasi terendah, diikuti oleh Alternatif 2 dan Alternatif 3. Meskipun Alternatif 3 memiliki kompleksitas tertinggi, hal ini merupakan \textit{trade-off} yang dapat diterima mengingat bobot kriteria ini hanya 4,69%.
+
+\textbf{C5: \textit{Feasibility} Implementasi}
+
+Berikut perbandingan nilai setiap alternatif pada kriteria 5.
+
+\input{table/Bab III - Perbandingan-alt-kriteria-5.tex}
+
+Tabel \ref{tbl:perbandingan-alt-kriteria5} menunjukkan bahwa Alternatif 3 dinilai paling \textit{feasible} untuk diimplementasikan, dengan skor 5× lebih baik dari Alternatif 1 dan 3× lebih baik dari Alternatif 2. Keunggulan \textit{feasibility} ini didukung oleh ketersediaan model \textit{baseline} (XceptionNet \textit{pretrained}), dokumentasi yang lengkap dari \textit{framework} DeepfakeBench, dan modularitas arsitektur yang memungkinkan pengembangan bertahap.
+
+\textbf{Hasil Akhir:}
+Berikut hasil skor akhir setiap alternatif berdasarkan total skor setiap kriteria.
+
+\input{table/Bab III - Skor-akhir-alt.tex}
+
+Tabel \ref{tbl:skor-akhir-alternatif} menunjukkan bahwa Alternatif 3 (\textit{Fair Efficient Cross-Domain Deepfake Detector}) memperoleh skor total tertinggi sebesar 0,5442, jauh melampaui Alternatif 1 (0,2188) dan Alternatif 2 (0,1135).
+Skor Total dihitung dengan rumus:
+\begin{equation}
+    \text{Skor Total} = \sum_{i=1}^{n} w_i \times s_i
+\end{equation}
+di mana $w_i$ adalah bobot kriteria dan $s_i$ adalah skor alternatif pada kriteria ke-$i$.
+
+\textbf{Interpretasi:}
+
+\begin{enumerate}
+    \item Alt 3 (\textit{Fair \& Efficient Cross-Domain Deepfake Detector}) unggul signifikan dengan skor 0,5442
+    \item \textit{Gap} yang besar (>59\%) menunjukkan keunggulan yang \textit{robust} dan tidak sensitif terhadap perubahan kecil pada bobot kriteria
+    \item Alt 3 konsisten unggul di semua kriteria utama (C1, C2, C3)
+\end{enumerate}
+
+\textbf{Kesimpulan Analisis AHP:}
+Berdasarkan analisis AHP, Alternatif 3 (\textit{Fair \& Efficient Cross-Domain Deepfake Detector}) terpilih sebagai solusi terbaik dengan skor 0,5442 dan \textit{gap} >59\% dari alternatif terdekat.

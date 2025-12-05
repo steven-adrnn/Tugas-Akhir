@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+    \begin{tabular}{|p{2cm}|p{3.5cm}|p{7cm}|p{2cm}|}
+        \hline
+        \textbf{ID} & \textbf{Kebutuhan Fungsional} & \textbf{Deskripsi} & \textbf{Prioritas} \\
+        \hline
+        FR-01 & Deteksi \textit{Deepfake} Video & Sistem harus mampu mengklasifikasikan video sebagai \textit{Real} atau \textit{Fake} & Tinggi \\
+        \hline
+        FR-02 & Deteksi Konten Indonesia & Sistem harus dioptimalkan untuk mendeteksi manipulasi pada wajah dengan karakteristik demografis Asia Tenggara (Indonesia) & Tinggi \\
+        \hline
+        FR-03 & \textit{Robustness} Kompresi & Sistem harus mempertahankan performa pada video terkompresi (\textit{Level} c23/c40 atau yang setara) & Tinggi \\
+        \hline
+        FR-04 & \textit{Fairness Optimization} & Sistem harus meminimalkan bias demografis antar kelompok ras & Tinggi \\
+        \hline
+        FR-05 & \textit{Multi-Domain Extraction} & Sistem harus mengekstrak dan menggabungkan fitur dari lebih dari 1 domain (spasial, temporal, frekuensi) untuk analisis menyeluruh & Tinggi \\
+        \hline
+        FR-06 & \textit{Confidence Scoring} & Sistem harus menghasilkan skor probabilitas (0.0 - 1.0) untuk setiap prediksi & Sedang \\
+        \hline
+        FR-07 & \textit{Fairness Evaluation} & Sistem harus secara otomatis menghitung metrik \textit{fairness} GFPR dan FEO pada saat evaluasi model & Sedang \\
+        \hline
+    \end{tabular}
+}
+\caption{Kebutuhan Fungsional}
+\label{tbl:kebutuhan-fungsional}
+\end{table}

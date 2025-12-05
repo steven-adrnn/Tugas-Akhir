@@ -1,0 +1,32 @@
+\begin{longtable}{|p{3.5cm}|p{5cm}|p{5.5cm}|}
+\caption{Perbandingan Model SOTA dengan Model yang Diusulkan}
+\label{tbl:perbandingan-model} \\
+\hline
+\textbf{Aspek} & \textbf{XceptionNet (SOTA Baseline)} & \textbf{Fair \& Efficient Cross-Domain Detector (Solusi 3)} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Aspek} & \textbf{XceptionNet (SOTA Baseline)} & \textbf{Fair \& Efficient Cross-Domain Detector (Solusi 3)} \\
+\hline
+\endhead
+\endfoot
+
+Arsitektur Utama & \textit{Single backbone} CNN dengan \textit{depthwise separable convolutions} & Arsitektur multi-\textit{branch}: XceptionNet (spasial) + LSTM (temporal) + DCT+CNN (frekuensi) \\
+    \hline
+    Domain Fitur & Fitur spasial saja (artefak visual dari \textit{frame} individual) & Multi-domain: Fitur Spasial + Temporal + Frekuensi (cakupan komprehensif) \\
+    \hline
+    penggabungan Fitur & Pemrosesan aliran tunggal, tidak ada penggabungan fitur & Mekanisme \textit{multi-head cross-attention} untuk penggabungan fitur adaptif berbobot antar domain \\
+    \hline
+    Modul \textit{Fairness} & Tidak ada optimisasi \textit{fairness}, rentan terhadap bias rasial & \textit{DAW-FDD} (berbasis \textit{CVaR loss}) + \textit{Adversarial debiasing} untuk memastikan performa adil lintas kelompok demografis \\
+    \hline
+    \textit{Multi-Task Learning} & Tugas tunggal: Klasifikasi biner (\textit{Real/Fake}) saja & Tugas ganda: Utama (\textit{Real/Fake}) + Tambahan (Prediksi Demografis) + Optimisasi \textit{Fairness} \\
+    \hline
+    \textit{Robustness} terhadap Kompresi & Moderat: Penurunan performa signifikan pada video terkompresi berat & Sangat baik: Fitur frekuensi mengatasi artefak kompresi \\
+    \hline
+    \textit{Robustness} terhadap Kualitas Rendah & Moderat: Dilatih pada \textit{dataset} berkualitas tinggi, kesulitan pada video beresolusi rendah atau \textit{noisy} & Baik: Augmentasi data dengan simulasi kompresi, injeksi \textit{noise}, dan sampel \textit{training} berkualitas rendah \\
+    \hline
+    Metrik \textit{Fairness} & Tidak diukur atau dilaporkan & Dipantau: GFPR, FFPR, FEO \\
+    \hline
+
+\end{longtable}

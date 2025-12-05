@@ -2,10 +2,366 @@
 % BAB V RENCANA SELANJUTNYA
 % ==========================================
 \chapter{RENCANA SELANJUTNYA}
+\sloppy
 \label{chap:rencana-selanjutnya}
-Jelaskan secara detail langkah-langkah rencana selanjutnya, hal-hal yang diperlukan atau akan disiapkan, dan risiko dan mitigasinya, yang meliputi:
+
+Bab ini menjelaskan secara rinci rencana implementasi, pengujian, dan mitigasi risiko untuk pengembangan model deteksi \textit{deepfake} menggunakan \textit{Fair \& Efficient Cross-Domain Deepfake Detector} (Alternatif 3 yang telah dipilih). Fokus pembahasan adalah pada pengembangan model deteksi yang akan dilakukan oleh Steven Adrian Corne.
+
+\section{Rencana Implementasi}
+\label{sec:rencana-implementasi}
+
+Rencana implementasi akan mengacu pada \textit{benchmark} dari DeepfakeBench.
+
+\subsection{Tahap Pengembangan Model}
+\label{subsec:tahap-pengembangan-model}
+
+Pengembangan model akan dilakukan secara sistematis dan terstruktur mengikuti \textit{best practices} yang telah ditetapkan oleh DeepfakeBench \autocite{yan2023deepfakebench}. Tahapan pengembangan dibagi menjadi beberapa fase yang saling terkait untuk memastikan implementasi yang \textit{robust}, \textit{reproducible}, dan sesuai dengan standar penelitian deteksi \textit{deepfake}.
+
+\subsubsection{Fase 1: Persiapan Lingkungan dan \textit{Dataset}}
+\label{subsubsec:fase1-persiapan}
+
+Fase pertama berfokus pada persiapan infrastruktur teknis dan \textit{dataset} yang akan digunakan untuk \textit{training} dan evaluasi model.
+
 \begin{enumerate}
-\item	Rencana implementasi, termasuk alat dan bahan yang diperlukan, lingkungan, konfigurasi, biaya, dan sebagainya.
-\item	Desain pengujian dan evaluasi, misalnya metode verifikasi dan validasi.
-\item	Analisis risiko dan mitigasi, misalnya tindakan selanjutnya jika ada yang tidak berjalan sesuai rencana.
+    \item \textbf{\textit{Setup} Lingkungan Pengembangan}
+    
+    \begin{enumerate}[label=\Alph*.]
+        \item \textbf{\textit{Hardware Requirements}}
+        
+        Spesifikasi \textit{hardware} minimum yang diperlukan untuk menjalankan eksperimen adalah sebagai berikut:
+        \begin{enumerate}[label=\roman*.]
+            \item GPU: NVIDIA GEFORCE GTX
+            \item RAM: Minimal 16GB
+            \item \textit{Storage}: Minimal 2TB untuk \textit{dataset} dan \textit{model checkpoints}
+            \item CPU: Intel Core i5
+        \end{enumerate}
+        
+        \item \textbf{\textit{Software Stack}}
+        
+        Konfigurasi \textit{software} mengikuti standar DeepfakeBench untuk memastikan kompatibilitas dan \textit{reproducibility}:
+        \begin{enumerate}[label=\roman*.]
+            \item \textit{Operating System}: Ubuntu 20.04 LTS atau Windows 11 dengan WSL2
+            \item Python: 3.8 atau lebih tinggi
+            \item \textit{Deep Learning Framework}: PyTorch 1.12+ dengan CUDA 11.7+
+            \item \textit{Dependencies}: NumPy, OpenCV, PIL, scikit-learn, matplotlib, tensorboard
+            \item \textit{Face Detection}: Dlib atau MTCNN (via facenet-pytorch)
+            \item \textit{Version Control}: Git untuk \textit{tracking} perubahan kode
+        \end{enumerate}
+        
+        \item \textbf{DeepfakeBench \textit{Framework Setup}}
+        
+        DeepfakeBench \textit{framework} di-\textit{clone} dari repositori resmi dan dikonfigurasi sebagai \textit{base codebase}. \textit{Framework} ini menyediakan \textit{unified data management system} yang memastikan konsistensi input di semua model deteksi, serta metrik dan protokol evaluasi yang terstandarisasi \autocite{yan2023deepfakebench}. Konfigurasi meliputi:
+        \begin{enumerate}[label=\roman*.]
+            \item \textit{Clone repository} dari https://github.com/SCLBD/DeepfakeBench
+            \item \textit{Install dependencies} sesuai requirements.txt
+            \item Verifikasi instalasi dengan menjalankan \textit{unit tests}
+            \item Konfigurasi \textit{path} untuk \textit{dataset} dan \textit{checkpoint storage}
+        \end{enumerate}
+    \end{enumerate}
+    
+    \item \textbf{Persiapan dan \textit{Preprocessing Dataset}}
+    
+    Mengikuti protokol DeepfakeBench \autocite{yan2023deepfakebench}, \textit{preprocessing} data dilakukan secara sistematis dan konsisten untuk memastikan \textit{fairness} dalam evaluasi.
+    
+    \begin{enumerate}[label=\Alph*.]
+        \item \textbf{\textit{Dataset} untuk \textit{Training} dan Evaluasi}
+        
+        \textit{Dataset} publik yang digunakan dalam penelitian ini dapat dilihat pada Tabel \ref{tbl:dataset-publik}.
+        
+        \input{table/Bab V - Dataset-publik.tex}
+        
+        \textbf{Keterangan:} DF = \textit{DeepFake}, F2F = \textit{Face2Face}, FS = \textit{FaceSwap}, NT = \textit{NeuralTextures}
+
+        Pembagian \textit{dataset} diatur untuk memastikan \textit{fair comparison}:
+        \begin{enumerate}[label=\roman*.]
+            \item \textit{Training Set}: 80\% dari FF++ (c23), FF++ (c40), dan \textit{Dataset} (Harry) yang mencakup semua 4 tipe manipulasi
+            \item \textit{Validation Set}: 10\% dari FF++ (c23), FF++ (c40), \textit{Dataset} (Harry)
+            \item \textit{Test Set}: 10\% dari FF++ (c23), FF++ (c40), \textit{Dataset} (Harry) untuk evaluasi \textit{within-domain}
+            \item \textit{Cross-Domain Test Sets}: Celeb-DF, DFDC, DeeperForensics, dan WildDeepfake
+        \end{enumerate}
+
+        \par
+        \vspace{1em}
+
+        \textit{Splitting} dilakukan pada level ID video (bukan \textit{frame}) untuk menghindari kebocoran data (\textit{data leakage}), memastikan tidak ada tumpang tindih identitas antara \textit{train} dan \textit{test set}. \textit{Dataset} disusun ke dalam struktur folder standar ./datasets. Struktur ini mengorganisasi data dalam hierarki yang membedakan antara original\_sequences untuk video asli dan manipulated\_sequences untuk video yang dimanipulasi. Organisasi \textit{dataset} yang konsisten ini memungkinkan \textit{unified data loading} yang sama untuk semua \textit{detector} dalam \textit{benchmark}, mengeliminasi variasi yang dapat menyebabkan perbandingan yang tidak adil.
+        
+        \item \textbf{Penyusunan Ulang Data (\textit{Data Rearrangement})}
+        
+        \begin{enumerate}[label=\roman*.]
+            \item Penyusunan ulang dilakukan dengan mengkonfigurasi parameter di config.yaml yang menentukan \textit{dataset} yang akan diproses dan \textit{path} ke \textit{dataset}, kemudian menjalankan \textit{script} python rearrange.py untuk menghasilkan file JSON.
+            \item File JSON ini mengorganisasi data dalam struktur hierarkis berdasarkan label (\textit{real/fake}) dan pembagian data (\textit{train/validation/test}). Setiap video direpresentasikan sebagai entri \textit{dictionary} yang berisi \textit{path} ke \textit{frames}, \textit{landmarks}, \textit{masks}, label \textit{ground truth}, level kompresi (jika dapat diterapkan), dan metadata lainnya seperti ID video dan tipe manipulasi.
+        \end{enumerate}
+        
+        \item \textbf{Anotasi Demografis Tambahan}
+        
+        \begin{enumerate}[label=\roman*.]
+            \item Menjalankan model FairFace pada \textit{dataset} untuk menghasilkan label tambahan berupa Ras (Sunda, Jawa, Batak, dan lain-lain), Gender, dan Usia.
+            \item Proses anotasi menggunakan \textit{threshold confidence} 0,8 untuk memastikan reliabilitas prediksi, dengan sampel yang memiliki \textit{confidence} di bawah \textit{threshold} ditandai untuk verifikasi manual.
+            \item Hasil anotasi disimpan dalam JSON terpisah untuk digunakan dalam perhitungan \textit{Fairness Loss} (DAW-FDD (berbasis CVaR)).
+        \end{enumerate}
+    \end{enumerate}
+\end{enumerate}
+
+\subsubsection{Fase 2: Implementasi \textit{Detector Class}}
+\label{subsubsec:fase2-implementasi-detector}
+
+Fase ini adalah inti dari pengembangan, di mana arsitektur model diterjemahkan menjadi \textit{detector class} dalam \textit{framework} DeepfakeBench.
+
+\begin{enumerate}
+    \item \textbf{Pembuatan Modul \textit{Detector} Baru}
+    
+    Implementasi \textit{detector class} dimulai dengan membuat file di direktori ./training/detectors/. File ini akan berisi \textit{class} FairCrossDomainDetector yang mewarisi AbstractDetector dari DeepfakeBench.
+    
+    \item \textbf{Implementasi \textit{Multi-Domain Feature Extraction}}
+    
+    \textit{Multi-Domain Feature Extraction} diimplementasikan dalam \textit{method features} yang menerima data\_dict dari \textit{data loader} dan mengembalikan fitur yang diekstrak dari ketiga \textit{branch}. Input data\_dict berisi \textit{tensor} gambar dengan \textit{key} 'image' berdimensi [Batch, Channels, Height, Width] untuk pemrosesan level \textit{frame} atau [Batch, Time, Channels, Height, Width] untuk pemrosesan level video dengan informasi temporal. DeepfakeBench menggunakan resolusi standar $256 \times 256$ untuk input dan melakukan \textit{sampling} 32 \textit{frames} per video untuk \textit{training} dan \textit{testing}.
+    \begin{enumerate}[label=\Alph*.]
+        \item \textbf{\textit{Spatial Branch}}: Mengimplementasikan \textit{backbone} XceptionNet (\textit{pretrained} ImageNet) untuk mengekstrak fitur visual per-\textit{frame}.
+        \item \textbf{\textit{Temporal Branch}}: Mengimplementasikan Bi-LSTM yang menerima urutan fitur spasial untuk menangkap inkonsistensi gerakan antar-\textit{frame}.
+        \item \textbf{\textit{Frequency Branch}}: Mengimplementasikan transformasi DCT (\textit{Discrete Cosine Transform}) diikuti oleh \textit{Shallow} CNN untuk menangkap artefak kompresi pada domain frekuensi.
+    \end{enumerate}
+    
+    \item \textbf{Implementasi \textit{Cross-Domain Fusion}}
+    
+    \textit{Cross-Domain Fusion Module} diimplementasikan untuk menggabungkan representasi fitur dari ketiga domain (Spasial, Temporal, Frekuensi) menjadi representasi terpadu yang optimal untuk klasifikasi.
+    
+    Mekanisme \textit{self-attention} memungkinkan model memberikan bobot berbeda pada setiap domain berdasarkan karakteristik input, misalnya memberikan bobot lebih tinggi pada \textit{Frequency Branch} untuk video dengan artefak kompresi yang kuat dan bobot lebih tinggi pada \textit{Temporal Branch} untuk video dengan inkonsistensi gerakan yang jelas. Output dari lapisan \textit{attention} diproyeksikan melalui lapisan \textit{fully-connected} menjadi fitur tergabung (\textit{fused features}), yang kemudian menjadi input untuk \textit{Classification Head} dan \textit{Demographic Head} pada komponen selanjutnya.
+    
+    \item \textbf{Implementasi \textit{Multi-Task Heads}}
+    
+    \textit{Multi-Task Learning} diimplementasikan dalam \textit{method classifier} dan get\_losses yang mengintegrasikan klasifikasi \textit{deepfake} dengan \textit{fairness constraints} dalam satu \textit{framework end-to-end}.
+    
+    \begin{enumerate}[label=\Alph*.]
+        \item \textbf{\textit{Classification Head} (\textit{Primary Task})} diimplementasikan sebagai MLP yang menghasilkan probabilitas klasifikasi \textit{real/fake} dalam rentang [0, 1]. Output \textit{classification head} berupa \textit{key} 'cls' untuk prediksi biner dan 'prob' untuk probabilitas.
+        
+        \item \textbf{\textit{Demographic Head} (\textit{Auxiliary Task})} diimplementasikan untuk prediksi demografis adversarial yang dilengkapi dengan \textit{Gradient Reversal Layer} (GRL). GRL diimplementasikan untuk mengembalikan input tanpa perubahan pada \textit{forward pass} dan menegasi gradien dengan faktor $\lambda$ (dapat dikonfigurasi, \textit{default} 1,0) pada \textit{backward pass}. \textit{Adversarial training} dengan GRL menyebabkan \textit{encoder} belajar menghasilkan representasi yang tidak dapat digunakan untuk memprediksi atribut demografis, sehingga keputusan klasifikasi \textit{real/fake} menjadi tidak bias (\textit{demographic-agnostic}).
+        
+        \item Mendefinisikan fungsi get\_losses yang menggabungkan \textit{Binary Cross Entropy}, \textit{Adversarial Loss}, \textit{DAW-FDD Loss} (berbasis CVaR). \textit{Combined loss} diformulasikan seperti persamaan (III.1), dengan \textit{hyperparameters} $\alpha$, $\beta$, $\gamma$ yang dikonfigurasi melalui file YAML untuk menyeimbangkan akurasi dan \textit{fairness}.
+        
+        % \begin{equation}
+        % L_{total} = L_{bce} + \alpha L_{adv} + \beta L_{DAW\text{-}FDD} + \gamma L_{CVaR}
+        % \label{eq:combined-loss}
+        % \end{equation}
+        
+    \end{enumerate}
+    
+    \item \textbf{Implementasi \textit{Forward Pass} dan \textit{Metrics Methods}}
+    
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Method forward} mengintegrasikan seluruh komponen dalam satu \textit{forward pass} yang kompatibel dengan \textit{unified trainer} DeepfakeBench. \textit{Method} ini menerima data\_dict yang berisi data input dari \textit{data loader} dan mengembalikan pred\_dict yang berisi hasil prediksi dan representasi perantara.
+        
+        \item \textit{Method} get\_train\_metrics menghitung metrik selama \textit{training} yang mengembalikan \textit{dictionary} berisi metrik evaluasi yang digunakan.
+    \end{enumerate}
+\end{enumerate}
+
+\subsubsection{Fase 3: Konfigurasi \textit{Training} dan Optimisasi}
+\label{subsubsec:fase3-konfigurasi-training}
+
+Fase ketiga mencakup pembuatan file konfigurasi YAML dan pengaturan \textit{hyperparameters} untuk \textit{training}. DeepfakeBench menggunakan file konfigurasi YAML untuk setiap \textit{detector} yang memungkinkan pengguna mengatur semua parameter \textit{training} tanpa mengubah kode sumber.
+
+\begin{enumerate}
+    \item \textbf{Pembuatan File Konfigurasi YAML}
+    
+    File konfigurasi dibuat dengan struktur yang mengikuti templat DeepfakeBench. Konfigurasi mencakup beberapa bagian utama yaitu konfigurasi model, konfigurasi \textit{training}, konfigurasi data, konfigurasi \textit{loss}, dan konfigurasi spesifik \textit{fairness}.
+    
+    Mendefinisikan \textit{hyperparameters training} sesuai standar DeepfakeBench dengan parameter:
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{optimizer}: Adam
+        \item \textit{lr} (\textit{Learning Rate}): 0,0002
+        \item \textit{batch\_size}: 32
+        \item \textit{epochs}: 10
+        \item \textit{weight\_decay}: 0,0005
+        \item \textit{batch\_size}: 32
+        \item \textit{Image size}: $256 \times 256$
+        \item \textit{Frame\_num}: 32
+    \end{enumerate}
+    
+    \item \textbf{Konfigurasi Data dan \textit{Augmentation}}
+    
+    Bagian konfigurasi data mendefinisikan \textit{dataset} untuk \textit{training} dan evaluasi dengan parameter train\_dataset: 'FaceForensics++' dan '\textit{Dataset} Harry' sebagai \textit{dataset training} \textit{default} sesuai protokol DeepfakeBench. Parameter test\_dataset berupa \textit{list} yang mencakup \textit{dataset} untuk evaluasi \textit{within-domain} dan \textit{cross-domain}: [FaceForensics++', Celeb-DF-v1, Celeb-DF-v2, DFDC, DeeperForensics-1.0, UADFV, \textit{Dataset} Harry].
+    
+    \textit{Data augmentation} dikonfigurasi mengikuti standar DeepfakeBench yang telah dianalisis dampaknya terhadap performa \textit{detector} seperti \textit{compression} (JPEG), \textit{gaussian blur}, \textit{noise}, random\_brightness\_contrast, dan horizontal\_flip untuk meningkatkan ketahanan (\textit{robustness}). \textit{Augmentation} dikonfigurasi melalui parameter dalam YAML dan diterapkan secara konsisten oleh \textit{data loader} DeepfakeBench.
+    
+    \item \textbf{Konfigurasi Fungsi \textit{Loss}}
+    
+    Mendefinisikan \textit{combined loss function} dengan parameter untuk setiap komponen. \textit{Combined loss} menggunakan Persamaan \ref{eq:combined-loss} dengan \textit{hyperparameters}: $\alpha$, $\beta$, dan $\gamma$ akan disesuaikan seiring eksperimen.
+\end{enumerate}
+
+\subsubsection{Fase 4: \textit{Training} dan Validasi}
+\label{subsubsec:fase4-training-validasi}
+
+Fase keempat meliputi eksekusi \textit{training} menggunakan \textit{unified trainer} DeepfakeBench, pemantauan progres, dan validasi performa model. \textit{Training} dieksekusi menggunakan \textit{script} train.py yang disediakan DeepfakeBench dengan \textit{command line interface} yang memungkinkan penimpaan parameter dari konfigurasi YAML. Menggunakan TensorBoard untuk pemantauan progres \textit{training} secara \textit{real-time}.
+
+\subsection{Desain Pengujian dan Evaluasi}
+\label{subsec:desain-pengujian-evaluasi}
+
+Pengujian dan evaluasi dilakukan untuk memastikan \textit{comparability} dengan metode yang ada.
+
+\begin{enumerate}
+    \item \textbf{Protokol Evaluasi DeepfakeBench}
+    
+    DeepfakeBench mendefinisikan protokol evaluasi standar yang digunakan untuk membandingkan performa \textit{detector} secara adil.
+    
+    \begin{enumerate}[label=\Alph*.]
+        \item \textbf{Evaluasi \textit{Within-Domain}}
+        
+        Mengukur performa dasar pada kondisi yang sama dengan data latih. Evaluasi yang digunakan yaitu AUC dan \textit{F-1 Score} melebihi performa XceptionNet sebagai SOTA.
+        
+        \item \textbf{Evaluasi \textit{Cross-Domain}}
+        
+        Menguji kemampuan model mendeteksi \textit{deepfake} dari sumber yang tidak dikenal. Evaluasi yang digunakan yaitu AUC dan \textit{F-1 Score} melebihi performa XceptionNet sebagai SOTA.
+        
+        \item \textbf{Evaluasi \textit{Robustness}}
+        
+        Menguji ketahanan model terhadap video kualitas rendah. Metrik yang dipakai yaitu menilai penurunan AUC saat diuji pada konten dengan kompresi yang berbeda $<$ 10\%.
+    \end{enumerate}
+    
+    \item \textbf{Evaluasi \textit{Fairness}}
+    
+    Metrik \textit{fairness} yang dihitung untuk evaluasi yang mengukur G\_FPR (perbedaan maksimum FPR antar grup), E\_FPR (total deviasi dari rata-rata), dan EO (total deviasi untuk TPR dan FPR) \autocite{ju2024improving}.
+\end{enumerate}
+
+\section{Analisis Risiko dan Mitigasi}
+\label{sec:analisis-risiko-mitigasi}
+
+Pengembangan model \textit{deep learning} untuk deteksi \textit{deepfake} memiliki berbagai risiko yang perlu diidentifikasi dan dimitigasi.
+
+\subsection{Identifikasi Risiko}
+\label{subsec:identifikasi-risiko}
+
+Identifikasi risiko didapat berdasarkan Probabilitas, Dampak, dan \textit{Severity}. Identifikasi risiko dapat dilihat pada Tabel \ref{tbl:identifikasi-risiko}.
+
+\input{table/Bab V - Identifikasi-risiko.tex}
+
+Keterangan:
+\begin{enumerate}[label=\arabic*.]
+    \item Probabilitas: Rendah (0,0--0,3), Sedang (0,4--0,6), Tinggi (0,7--1,0)
+    \item Dampak: Rendah (\textit{minor delay/cost}), Sedang (\textit{significant delay/rework}), Tinggi (\textit{major failure}), Sangat Tinggi (\textit{project failure})
+    \item \textit{Severity}: Probabilitas $\times$ Dampak $\rightarrow$ \textit{CRITICAL} (\textit{must address}), \textit{HIGH} (\textit{high priority}), \textit{MEDIUM} (\textit{moderate priority}), \textit{LOW} (\textit{monitor})
+\end{enumerate}
+
+\subsection{Mitigasi Risiko}
+\label{subsec:mitigasi-risiko}
+
+Untuk setiap risiko yang teridentifikasi, strategi mitigasi dibagi menjadi dua: Pencegahan (\textit{Prevention}) dan Penanganan (\textit{Response}).
+
+\begin{enumerate}
+    \item \textbf{\textit{Dataset Imbalance} (Ketimpangan Data Demografis) (R-01)}
+    
+    \textbf{Pencegahan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Demographic Audit}: Melakukan audit distribusi ras pada \textit{dataset} awal menggunakan \textit{FairFace Classifier} sebelum \textit{training} dimulai.
+        \item \textit{Balanced Sampling}: Menggunakan WeightedRandomSampler pada PyTorch \textit{DataLoader} agar setiap \textit{batch} memiliki proporsi ras yang seimbang.
+    \end{enumerate}
+    
+    \par
+    \vspace{1em}
+    
+    \textbf{Penanganan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Oversampling}: Secara dinamis menduplikasi sampel dari grup minoritas selama \textit{epoch} berjalan.
+        \item \textit{Loss Reweighting}: Meningkatkan bobot penalti \textit{loss} (DAW-FDD) secara spesifik untuk grup yang performanya paling rendah.
+    \end{enumerate}
+    
+    \item \textbf{\textit{Overfitting} pada \textit{Source Domain} (R-02)}
+    
+    \textbf{Pencegahan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Aggressive Augmentation}: Menerapkan augmentasi kompresi, \textit{Gaussian blur}, dan \textit{noise} pada data latih untuk mensimulasikan kondisi "in-the-wild".
+        \item \textit{Regularization}: Menggunakan \textit{Dropout} (0,3--0,5) pada lapisan \textit{classifier} dan \textit{Weight Decay} (L2).
+    \end{enumerate}
+    
+    \par
+    \vspace{1em}
+
+    \textbf{Penanganan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Early Stopping}: Menghentikan \textit{training} jika \textit{validation loss} pada \textit{dataset cross-domain} (misalnya: Celeb-DF) mulai naik, bukan hanya memantau \textit{loss dataset} utama.
+    \end{enumerate}
+    
+    \item \textbf{\textit{Resource Constraint} (Keterbatasan GPU) (R-03)}
+    
+    \textbf{Pencegahan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Mixed Precision} (FP16): Menggunakan \textit{Automatic Mixed Precision} (AMP) untuk mengurangi penggunaan VRAM hingga 50\%.
+        \item \textit{Gradient Accumulation}: Memecah \textit{batch} besar menjadi \textit{mini-batches} kecil dan mengakumulasi gradien sebelum \textit{backpropagation}.
+    \end{enumerate}
+    
+    \par
+    \vspace{1em}
+
+    \textbf{Penanganan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Frame Subsampling}: Mengurangi jumlah \textit{frame} input per video (misalnya: dari 32 menjadi 16 \textit{frame}) tanpa mengurangi informasi temporal secara signifikan.
+        \item \textit{Cloud Resources}: Bermigrasi ke lingkungan \textit{cloud} (Google Colab Pro/Kaggle/AWS) jika GPU lokal tidak memadai.
+    \end{enumerate}
+    
+    \item \textbf{\textit{Loss Conflict \& Divergence} (Konflik \textit{Loss}) (R-04)}
+    
+    \textbf{Pencegahan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Curriculum Learning}: Melatih \textit{Primary Task} (klasifikasi) terlebih dahulu selama beberapa \textit{epoch} awal (misalnya: 0--5) sebelum mengaktifkan \textit{Auxiliary Head} dan GRL.
+        \item \textit{Soft Adversarial Weight}: Memulai bobot \textit{hyperparameter adversarial} dari nilai kecil dan menaikkannya secara bertahap (\textit{annealing}).
+    \end{enumerate}
+    
+    \par
+    \vspace{1em}
+
+    \textbf{Penanganan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Dynamic Weighting}: Menyesuaikan bobot \textit{loss} secara otomatis berdasarkan besaran gradien masing-masing komponen (metode GradNorm atau \textit{Uncertainty Weighting} sederhana).
+    \end{enumerate}
+    
+    \item \textbf{\textit{Temporal Modeling Overhead} (R-05)}
+    
+    \textbf{Pencegahan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item Penggunaan LSTM pada sekuens \textit{frame} panjang dapat menghabiskan memori berlebih dan memperlambat \textit{training} secara signifikan. Oleh karena itu, perlu dilakukan optimisasi dengan membatasi panjang sekuens atau menggunakan arsitektur yang lebih efisien.
+    \end{enumerate}
+    
+    \item \textbf{\textit{Face Detection Failure} (Gagal Deteksi Wajah) (R-06)}
+    
+    \textbf{Pencegahan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Robust Detector}: Menggunakan detektor wajah yang handal seperti RetinaFace atau MTCNN yang lebih tahan terhadap pose ekstrem dibanding Haar Cascade.
+        \item \textit{Margin Expansion}: Menambahkan \textit{margin cropping} (misalnya 1,3x) agar wajah tetap terambil meski deteksi sedikit meleset.
+    \end{enumerate}
+    
+    \par
+    \vspace{1em}
+
+    \textbf{Penanganan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Fallback Mechanism}: Jika deteksi wajah gagal pada \textit{frame} tertentu, gunakan posisi wajah dari \textit{frame} sebelumnya (asumsi kontinuitas temporal).
+    \end{enumerate}
+    
+    \item \textbf{\textit{Fairness Metric Gap} (Target \textit{Fairness} Meleset) (R-07)}
+    
+    \textbf{Pencegahan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Monitoring}: Memantau metrik GFPR dan EO secara \textit{real-time} setiap \textit{epoch} validasi, bukan hanya di akhir \textit{training}.
+    \end{enumerate}
+    
+    \par
+    \vspace{1em}
+
+    \textbf{Penanganan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Increase DAW-FDD Penalty}: Meningkatkan bobot \textit{hyperparameter} (DAW-FDD) secara agresif jika selisih \textit{error} antar-grup masih tinggi di pertengahan \textit{training}.
+    \end{enumerate}
+
+    \item \textbf{\textit{Data Leakage} (Kebocoran Data) (R-08)}
+
+    \textbf{Pencegahan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Identity-Aware Splitting}: Memastikan pembagian data \textit{train/val/test} dilakukan berdasarkan ID Subjek/Orang, bukan berdasarkan nama file video.
+    \end{enumerate}
+
+    \par
+    \vspace{1em}
+    
+    \textbf{Penanganan:}
+    \begin{enumerate}[label=\Alph*.]
+        \item \textit{Re-split \& Retrain}: Jika kebocoran terdeteksi, proses \textit{splitting} harus diulang dari awal dan model wajib dilatih ulang sepenuhnya (\textit{no compromise}).
+    \end{enumerate}
 \end{enumerate}

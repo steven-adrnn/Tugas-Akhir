@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+    \begin{tabular}{|p{2cm}|p{3.5cm}|p{7cm}|p{2cm}|}
+        \hline
+        \textbf{ID} & \textbf{Kebutuhan Non-Fungsional} & \textbf{Deskripsi / Metrik} & \textbf{Prioritas} \\
+        \hline
+        NFR-01 & Akurasi Deteksi & Skor AUC model > Skor AUC SOTA pada \textit{dataset Within Domain} & Tinggi \\
+        \hline
+        NFR-02 & Generalisasi \textit{Cross-Domain} & Skor AUC model > Skor AUC SOTA pada \textit{dataset} yang tidak dilihat saat \textit{training} (misal: Celeb-DF). & Tinggi \\
+        \hline
+        NFR-03 & \textit{Fairness Performance} & Nilai deviasi GFPR < 0.05 dan FEO < 0.05 pada subset data demografis. & Tinggi \\
+        \hline
+        NFR-04 & \textit{Inferensi Latency} & Waktu proses rata-rata < 500ms per \textit{frame} pada GPU standar. & Sedang \\
+        \hline
+        NFR-05 & \textit{Training Stability} & Kurva \textit{loss} konvergen dan \textit{gap} antara \textit{train/val loss} tidak melebihi 10\% (indikator \textit{overfitting} terkontrol). & Sedang \\
+        \hline
+        NFR-06 & \textit{Reproducibility} & Hasil eksperimen dapat direplikasi dengan \textit{fixed random seed} (deviasi hasil < 2\%). & Sedang \\
+        \hline
+    \end{tabular}
+}
+\caption{Kebutuhan Non-Fungsional}
+\label{tbl:kebutuhan-nonfungsional}
+\end{table}

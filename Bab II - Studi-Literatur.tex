@@ -3,287 +3,214 @@
 % ==========================================
 \chapter{STUDI LITERATUR}
 \label{chap:studi-literatur}
-\section{Penulisan Gambar, Tabel, Rumus, dan Kode}
-\lipsum[1]
 
-\subsection{Gambar}
-Contoh gambar dapat dilihat pada Gambar \ref{gambar:jaringan}. Gambar dan judulnya diposisikan di tengah. Nomor gambar tidak diakhiri tanda titik. Gambar tersebut dibuat menggunakan aplikasi draw.io dan disimpan ke format PNG setelah dengan zoom setting pada angka 300\%. Ukuran gambar yang ditampilkan dapat diatur dengan mengubah nilai \textit{width} dalam sintaks \textit{includegraphics}.
+\section{Deepfake}
 
-\begin{figure}[t] % pilihan opsi yang disarankan: t = top, b = bottom, h = here
-	\centering
-  \captionsetup{justification=centering}
-    	\includegraphics[width=0.7\textwidth]{image/gambar1.png}
-	\caption{Contoh gambar jaringan}
-	\label{gambar:jaringan}
-\end{figure}
+\subsection{Definisi Deepfake}
 
-Gambar umumnya tidak jelas atau kabur jika gambar tersebut:
-\begin{enumerate}[a.]
-  \item diperoleh dari hasil cropping pada suatu halaman buku atau situs web;
-  \item hasil pembesaran gambar yang gambar aslinya sebenarnya berukuran kecil; atau
-  \item disimpan dalam resolusi kecil
+\textit{Deepfake} merupakan istilah teknis untuk konten palsu yang beredar di platform media sosial \autocite{kaur2024deepfake}. Istilah ini mencakup gambar dan video palsu yang telah mengalami manipulasi digital. \textit{Deepfake} berasal dari kombinasi kata ``\textit{Deep Learning}'' dan ``\textit{Fake}'', yang menggambarkan konten foto-realistik video atau gambar yang dibuat dengan dukungan \textit{deep learning} \autocite{rana2022deepfake}. Nama ini berasal dari pengguna anonim Reddit pada akhir tahun 2017 yang menerapkan metode \textit{deep learning} untuk mengganti wajah seseorang dalam video pornografi menggunakan wajah orang lain dan menciptakan video palsu yang foto-realistik \autocite{rana2022deepfake}.
+
+\textit{Deepfake} adalah teknik manipulasi media baru yang mengatasi kekurangan signifikan dari pendekatan generasi pemalsuan tradisional dengan mengurangi jejak manipulasi atau sidik jari yang telah banyak dieksploitasi untuk deteksi pemalsuan, seperti inkonsistensi artefak biometrik atau kompresi \autocite{seow2022comprehensive}. Teknologi ini bergantung pada jaringan saraf dalam yang mengusulkan pembelajaran peta segmentasi atau representasi laten untuk mengekstrak karakteristik input dan merekonstruksi konten palsu yang sepenuhnya baru namun hiperrealistik berdasarkan data input \autocite{seow2022comprehensive}.
+
+\subsection{Perkembangan Teknologi Deepfake}
+
+Video \textit{deepfake} pertama dirilis pada tahun 2017, di mana wajah selebriti diganti dengan wajah aktor porno \autocite{kaur2024deepfake}. \textit{Deepfake} mendapat perhatian dan mulai menyebar luas ketika pengguna Reddit yang dikenal sebagai ``\textit{Deepfake}'' mendemonstrasikan bagaimana wajah seseorang yang terkenal dapat dimodifikasi untuk memberi mereka peran unggulan dalam klip video pornografi \autocite{kaur2024deepfake}. \textit{Deepfake} termasuk dalam lima jenis penipuan identitas teratas pada tahun 2023 \autocite{kaur2024deepfake}.
+
+Menurut DeepMedia, sebuah \textit{startup} yang mengembangkan alat untuk mengidentifikasi media palsu, jumlah video \textit{deepfake} dari semua jenis telah meningkat tiga kali lipat, dan jumlah \textit{deepfake} suara telah meningkat delapan kali lipat pada tahun 2023 dibandingkan dengan periode yang sama di tahun 2022 \autocite{kaur2024deepfake}. Mereka memperkirakan bahwa sekitar 500.000 video dan audio \textit{deepfake} akan diunggah di situs media sosial di seluruh dunia pada akhir tahun 2023 \autocite{kaur2024deepfake}.
+
+Awal teknologi yang digunakan untuk membuat \textit{deepfake} dapat ditelusuri kembali ke awal tahun 2010-an. Periode ini ditandai dengan manipulasi gambar yang lebih mendasar dan pengembangan kerangka \textit{deep learning} \autocite{kaur2024deepfake}. Tren ini terus berkembang dengan pengenalan aplikasi penukaran wajah pada tahun 2017, yang mengarah pada video \textit{deepfake} pada tahun 2018, di mana GAN memainkan peran penting \autocite{kaur2024deepfake}. Pada tahun-tahun berikutnya, pengembangan seperti \textit{lip-syncing} yang realistis, kloning suara, dan pembuatan \textit{deepfake} seluruh tubuh dilakukan \autocite{kaur2024deepfake}.
+
+\subsection{Kondisi dan Tantangan Saat Ini}
+
+\textit{Deepfake} menimbulkan risiko seperti pencurian identitas, penipuan komputer, pemerasan, manipulasi suara atau gambar selama autentikasi, dan pembuatan bukti palsu \autocite{kaur2024deepfake}. \textit{Deepfake} dimaksudkan untuk digunakan di platform media sosial, di mana konspirasi, rumor, dan misinformasi menyebar dengan cepat karena pengguna cenderung mengikuti apa yang sedang tren \autocite{kaur2024deepfake}. Kemajuan terbaru dalam \textit{deepfake} yang didukung AI bahkan telah memperkuat masalah ini \autocite{kaur2024deepfake}.
+
+Sebagian besar wajah yang dihasilkan GAN bahkan tidak ada di dunia nyata. Selain itu, GAN dapat membuat perubahan wajah yang realistis dalam video, seperti pertukaran identitas \autocite{kaur2024deepfake}. Jenis informasi palsu ini dapat dengan mudah ditransmisikan ke jutaan orang di internet melalui akses mudah ke teknologi \autocite{kaur2024deepfake}. Dengan kemajuan ini, volume konten palsu di internet meningkat secara signifikan \autocite{kaur2024deepfake}.
+
+Menurut survei oleh Deeptrace pada tahun 2020, ada 7.964 video \textit{deepfake} \textit{online} pada awal 2019. Sembilan bulan kemudian, angka itu telah meningkat menjadi 14.678 \autocite{kaur2024deepfake}. Mereka menunjukkan kemungkinan menggunakan teknologi \textit{deepfake} dalam kampanye politik, yang harus dipertimbangkan \autocite{kaur2024deepfake}. Deeptrace kembali mengklaim pada tahun 2021, dan mereka melaporkan bahwa jumlah \textit{deepfake} di web melonjak 330\%, mencapai lebih dari 50.000 pada puncaknya antara Oktober 2019 dan Juni 2020 \autocite{kaur2024deepfake}.
+
+Kesulitan membedakan antara konten asli dan konten yang diproduksi telah memicu kekhawatiran yang meluas. Akibatnya, penelitian yang ditujukan untuk mengidentifikasi media palsu sangat penting untuk keselamatan publik dan privasi \autocite{kaur2024deepfake}. Selain menjadi ancaman besar bagi privasi informasi pribadi dan keamanan nasional, \textit{deepfake} juga dapat digunakan dalam perang siber \autocite{kaur2024deepfake}. Hal ini kemungkinan akan menghasilkan ketakutan dan ketidakpercayaan terhadap konten digital \autocite{kaur2024deepfake}.
+
+\section{Klasifikasi Deepfake}
+
+\textit{Deepfake} dapat dikategorikan ke dalam empat kelompok utama termasuk sintesis wajah seluruh, \textit{reenactment} (ekspresi wajah dan gerakan tubuh), manipulasi atribut wajah, dan \textit{face-swapping} \autocite{seow2022comprehensive}. Media \textit{deepfake} dapat dari berbagai jenis berdasarkan konten yang telah dimanipulasi. Manipulasi ini termasuk modifikasi visual, audio, dan tekstual \autocite{kaur2024deepfake}.
+
+\subsection{Deepfake Gambar}
+
+\textit{Deepfake} gambar mencakup sintesis wajah seluruh dan manipulasi atribut. Sintesis wajah adalah hasil dari pembelajaran representasi laten dari dataset wajah untuk menghasilkan persona sintetis yang hiperrealistik \autocite{seow2022comprehensive}. Persona \textit{output} tidak ada di dunia nyata karena diproduksi tanpa memiliki subjek target \autocite{seow2022comprehensive}.
+
+\subsection{Deepfake Video}
+
+Video \textit{deepfake} dapat dibuat dalam dua cara utama: (i) \textit{Face swapping} dan (ii) \textit{Face morphing} \autocite{khan2024comparative}. Kedua teknik ini beroperasi dengan cara yang berbeda. Perbedaan utama terletak pada cara teknik-teknik ini memanipulasi dan mengubah fitur wajah \autocite{khan2024comparative}.
+
+\textbf{\textit{Face Swapping}:} Algoritma \textit{face swapping} digunakan untuk mengganti wajah satu individu dalam video dengan wajah individu lain, sambil mempertahankan emosi wajah orang asli, gerakan kepala, dan dinamika wajah lainnya \autocite{khan2024comparative}. Program memanfaatkan model DL untuk memperoleh pengetahuan tentang karakteristik wajah dan emosi kedua orang tersebut. Model menukar penampilan wajah dengan mentransfer karakteristik khas wajah satu individu ke orang lain dalam video yang dipalsukan \autocite{khan2024comparative}.
+
+\textbf{\textit{Face Morphing}:} \textit{Face morphing} adalah proses menggabungkan karakteristik wajah dua orang atau lebih secara mulus untuk mencapai transformasi yang bertahap dan mengalir \autocite{khan2024comparative}. Algoritma mengidentifikasi dan mengisolasi karakteristik wajah penting dari foto asli orang-orang yang ditentukan. Dalam video palsu, algoritma secara progresif mengubah satu wajah menjadi wajah lain dengan menginterpolasi secara mulus antara fitur wajah melalui penggunaan teknik seperti \textit{warping} gambar dan \textit{blending} \autocite{khan2024comparative}.
+
+\subsection{Deepfake Audio}
+
+\textit{Deepfake} audio melibatkan manipulasi atau sintesis konten audio untuk meniru suara seseorang atau memodifikasi ucapan yang ada. Menurut ASVspoof 2021 \textit{challenge} \autocite{liu2023asvspoof}, ada empat cara utama untuk menghasilkan serangan \textit{spoofing}: \textit{impersonation} (peniruan), \textit{voice conversion} (konversi suara), \textit{text-to-speech} (TTS) \textit{synthesis}, dan \textit{replay attacks}.
+
+\subsection{Deepfake Multi Modal}
+
+Penelitian terbaru telah mengeksplorasi pendekatan multimodal untuk deteksi \textit{deepfake} yang menggabungkan analisis visual dan audio \autocite{alrashoud2025deepfake}. Teknik multimodal meningkatkan ketahanan deteksi video \textit{deepfake} dengan mengintegrasikan sinyal visual dan audio.
+
+\section{Model Deteksi Deepfake}
+
+\subsection{Definisi Model Deteksi Deepfake}
+
+Deteksi \textit{deepfake} adalah tindakan untuk membedakan media asli dari media \textit{deepfake} \autocite{seow2022comprehensive}. Deteksi \textit{deepfake} memainkan peran penting dalam mengidentifikasi dan menggagalkan \textit{deepfake} \autocite{seow2022comprehensive}. Proses mendeteksi video \textit{deepfake} menggunakan DL terdiri dari dua kategori utama: (i) artefak visual dalam \textit{frame} dan (ii) fitur temporal di luar \textit{frame} \autocite{khan2024comparative}. Kategori pertama mengacu pada deteksi anomali yang ada dalam \textit{frame} video itu sendiri, seperti gerakan wajah yang tidak wajar atau perbedaan dalam pencahayaan dan bayangan. Klasifikasi dalam digunakan untuk menganalisis artefak visual ini dan mengidentifikasi tanda-tanda manipulasi \autocite{khan2024comparative}.
+
+\subsection{Jenis-Jenis Model Deteksi yang Ada}
+
+Berdasarkan literatur, model deteksi \textit{deepfake} dapat diklasifikasikan ke dalam beberapa kategori utama:
+
+\subsubsection{Model Berbasis Machine Learning (ML)}
+
+Metode berbasis \textit{machine learning} tradisional sangat membantu dalam memahami logika untuk setiap keputusan yang dapat diekspresikan dalam istilah manusia. Metode semacam itu cocok untuk domain \textit{deepfake} karena ada pemahaman yang lebih baik tentang data dan proses \autocite{rana2022deepfake}.
+
+Pendekatan ML berbasis pohon, misalnya, \textit{Decision Tree}, \textit{Random Forest}, \textit{Extremely Randomized Trees}, dan lainnya, menunjukkan proses keputusan dalam bentuk pohon. Oleh karena itu, metode berbasis pohon tidak memiliki masalah \textit{explainability} \autocite{rana2022deepfake}.
+
+\textbf{\textit{Decision Tree}:} \textit{Decision Tree} adalah metode ML yang menunjukkan proses keputusan dalam bentuk struktur pohon. \textit{Decision Tree} bekerja dengan membagi data berdasarkan fitur yang paling informatif pada setiap \textit{node}, menciptakan jalur keputusan dari \textit{root} ke daun yang merepresentasikan klasifikasi akhir \autocite{rana2022deepfake}.
+
+\textbf{\textit{Random Forest}:} \textit{Random Forest} adalah \textit{ensemble method} yang menggabungkan beberapa \textit{Decision Tree} untuk meningkatkan akurasi dan mengurangi \textit{overfitting} \autocite{rana2022deepfake}. Metode ini bekerja dengan membuat sejumlah besar pohon keputusan selama pelatihan dan mengeluarkan kelas yang merupakan mode dari kelas yang diprediksi oleh pohon-pohon individual \autocite{rana2022deepfake}.
+
+\textbf{\textit{Support Vector Machine} (SVM):} SVM adalah algoritma \textit{supervised learning} yang digunakan untuk klasifikasi dan regresi \autocite{rana2022deepfake}. Dalam konteks deteksi \textit{deepfake}, SVM bekerja dengan menemukan \textit{hyperplane} optimal yang memisahkan data menjadi dua kelas (nyata dan palsu) dengan margin maksimum \autocite{rana2022deepfake}.
+
+\subsubsection{Model Berbasis Deep Learning (DL)}
+
+Dibandingkan dengan pendekatan \textit{machine learning} tradisional, penerapan algoritma \textit{deep learning} untuk mendeteksi \textit{deepfake} telah menjadi subjek yang populer \autocite{rana2022deepfake}. Sebagian besar penelitian mengikuti pendekatan CNN tradisional untuk mengklasifikasikan \textit{deepfake} dalam lingkungan \textit{deep learning} \autocite{rana2022deepfake}. Pendekatan deteksi berbasis DL ini sepenuhnya \textit{data-driven} dan menggunakan ekstraksi karakteristik spasial untuk meningkatkan kemanjuran deteksi \autocite{kaur2024deepfake}.
+
+\textbf{\textit{Convolutional Neural Network} (CNN):} CNN adalah arsitektur \textit{deep learning} yang paling banyak digunakan untuk deteksi \textit{deepfake} karena kinerjanya yang luar biasa \autocite{rana2022deepfake}. CNN dapat secara otomatis mempelajari fitur hierarkis dari data gambar dan video, membuatnya sangat efektif untuk tugas-tugas \textit{vision} seperti deteksi \textit{deepfake} \autocite{rana2022deepfake}.
+
+\textbf{\textit{Recurrent Neural Network} (RNN) dan \textit{Long Short-Term Memory} (LSTM):} RNN dan variannya seperti LSTM dirancang khusus untuk menangani data sekuensial, membuatnya sangat cocok untuk analisis video di mana informasi temporal sangat penting \autocite{rana2022deepfake}. LSTM adalah jenis RNN yang dapat mempelajari dependensi jangka panjang dalam data sekuensial, mengatasi masalah \textit{vanishing gradient} yang umum terjadi pada RNN standar \autocite{rana2022deepfake}.
+
+\textbf{\textit{Transformer} dan \textit{Vision Transformer} (ViT):} \textit{Transformer} adalah arsitektur yang awalnya dikembangkan untuk \textit{natural language processing} (NLP) tetapi baru-baru ini telah membuat kemajuan signifikan dalam deteksi \textit{deepfake} \autocite{kaur2024deepfake}. Model \textit{transformer} menggunakan desain \textit{encoder-decoder} yang menggabungkan teknik \textit{self-attention} \autocite{kaur2024deepfake}. \textit{Vision Transformer} (ViT) menggunakan mekanisme \textit{self-attention} untuk memproses semua token input secara bersamaan, memungkinkan paralelisasi yang lebih baik dan menangkap dependensi jangka panjang dengan lebih efektif \autocite{kaur2024deepfake}.
+
+\subsubsection{Model Lain}
+
+Selain model \textit{machine learning} dan \textit{deep learning} tradisional, ada beberapa model lain yang digunakan untuk deteksi \textit{deepfake}, termasuk model berbasis \textit{blockchain}, metode pengukuran statistik, dan metode berbasis domain frekuensi \autocite{kaur2024deepfake}.
+
+\textbf{Model Berbasis \textit{Blockchain}:} Integrasi teknologi \textit{blockchain} ke dalam metode deteksi \textit{deepfake} menambah keamanan dan \textit{traceability}, memanfaatkan fitur yang tidak dapat diubah dan transparan yang intrinsik pada sistem \textit{blockchain} \autocite{kaur2024deepfake}. Metode deteksi berbasis \textit{blockchain} memanfaatkan teknologi \textit{blockchain} untuk meningkatkan autentisitas dan \textit{traceability} \autocite{kaur2024deepfake}. \textit{Blockchain} menjamin integritas data, menawarkan catatan yang aman dan transparan untuk memverifikasi asal media \autocite{kaur2024deepfake}.
+
+\textbf{Metode Pengukuran Statistik:} Analisis kuantitatif digunakan dalam strategi berbasis pengukuran statistik untuk menemukan anomali konten media \autocite{kaur2024deepfake}. Distribusi piksel dan pola warna adalah fitur statistik umum yang dinilai oleh pendekatan-pendekatan ini \autocite{kaur2024deepfake}. Pengukuran statistik dapat mengukur penyimpangan dari perubahan alami untuk menemukan perbedaan video \autocite{kaur2024deepfake}.
+
+\textbf{Metode Berbasis Domain Frekuensi:} Metode fitur domain frekuensi menganalisis komponen frekuensi konten media untuk identifikasi \textit{deepfake} \autocite{kaur2024deepfake}. Fitur distribusi frekuensi konten sering diekstrak menggunakan transformasi Fourier atau analisis \textit{wavelet} \autocite{kaur2024deepfake}. Transformasi Fourier mengonversi nilai piksel gambar atau video dari domain spasial ke domain frekuensi. Spektrum frekuensi menunjukkan intensitas komponen frekuensi konten \autocite{kaur2024deepfake}. Pendekatan lain adalah analisis \textit{wavelet}, yang digunakan bersama transformasi Fourier untuk mengumpulkan komponen frekuensi tinggi dan rendah dengan informasi lokal \autocite{kaur2024deepfake}. Transformasi \textit{wavelet} multi-resolusi dapat mengungkapkan anomali domain frekuensi pada skala yang berbeda \autocite{kaur2024deepfake}. Pendekatan fitur domain frekuensi sangat baik dalam menemukan artefak pembuatan \textit{deepfake}. Ketidakseimbangan dalam distribusi frekuensi, terutama komponen frekuensi tinggi, menunjukkan gangguan \autocite{kaur2024deepfake}.
+
+\subsection{Fitur Deteksi}
+
+Fitur deteksi dalam \textit{deepfake} dapat dikategorikan menjadi tiga jenis utama: fitur spasial, fitur frekuensi, dan fitur temporal \autocite{kaur2024deepfake}.
+
+\textbf{Fitur Spasial:} Fitur spasial mengacu pada karakteristik visual yang dapat diamati dalam \textit{frame} individual dari video atau gambar \autocite{kaur2024deepfake}. Deteksi gambar palsu berfokus semata-mata pada properti statis dan tidak mencakup pemrosesan temporal apa pun. Jadi, algoritma deteksi bertujuan untuk mendeteksi anomali visual seperti tekstur yang tidak teratur, perbedaan pencahayaan, karakteristik tingkat piksel, histogram warna, dan artefak digital yang mungkin menunjukkan gangguan \autocite{kaur2024deepfake}. Pendekatan deteksi berbasis DL sepenuhnya \textit{data-driven} dan menggunakan ekstraksi karakteristik spasial untuk meningkatkan kemanjuran deteksi \autocite{kaur2024deepfake}. Ekstraksi \textit{landmark} wajah dan informasi tekstur dari \textit{frame} video menggunakan metode seperti \textit{Scale-Invariant Feature Transform} (SIFT), \textit{Active Appearance Models} (AAMs), dan \textit{Local Binary Patterns} (LBP) telah diimplementasikan dalam beberapa model deteksi \textit{deepfake} yang berbeda \autocite{kaur2024deepfake}.
+
+\textbf{Fitur Frekuensi:} Fitur frekuensi melibatkan analisis konten dalam domain frekuensi untuk mengidentifikasi artefak yang diperkenalkan selama proses pembuatan \textit{deepfake} \autocite{kaur2024deepfake}. \textit{Discrete Cosine Transform} (DCT) dan \textit{Discrete Fourier Transform} (DFT) adalah pendekatan lain untuk mengekstrak fitur \autocite{kaur2024deepfake}. Metode-metode ini menganalisis fitur domain frekuensi dari \textit{frame} video input \autocite{kaur2024deepfake}. Analisis domain frekuensi dapat mengungkapkan inkonsistensi halus yang mungkin tidak terlihat dalam domain spasial \autocite{kaur2024deepfake}.
+
+\textbf{Fitur Temporal:} Fitur temporal mengacu pada informasi yang berkaitan dengan perubahan dan konsistensi antar \textit{frame} dalam urutan video \autocite{kaur2024deepfake}. Deteksi video palsu mencakup data temporal dan mempertahankan koherensi \textit{frame} \autocite{kaur2024deepfake}. Pendekatan deteksi video \textit{deepfake} memanfaatkan dimensi waktu untuk mengidentifikasi kekurangan dan artefak yang mungkin tidak segera terlihat dalam satu \textit{frame} \autocite{kaur2024deepfake}. Deteksi video menggunakan perbandingan antar-\textit{frame}, analisis gerakan, dan koherensi temporal \autocite{kaur2024deepfake}. Deteksi video memerlukan metode lanjutan seperti 3D CNN atau arsitektur \textit{recurrent neural network} \autocite{kaur2024deepfake}. \textit{3D Convolutional Neural Networks} (CNN) awalnya diperkenalkan untuk pengenalan tindakan. Berbagai proyek berbasis video memanfaatkan konsep inti dari integrasi pembelajaran \textit{frame} dalam jangka waktu tertentu \autocite{kaur2024deepfake}.
+
+\section{Ringkasan Penelitian Terkait}
+
+Model deteksi \textit{deepfake} berbasis CNN untuk ekstraksi fitur spasial telah menjadi standar dalam komunitas penelitian. DeepfakeBench \autocite{yan2023deepfakebench}, sebuah \textit{benchmark} komprehensif yang mengevaluasi 15 model deteksi \textit{state-of-the-art} pada 9 dataset, menunjukkan bahwa model naif seperti XceptionNet dan EfficientNet-B4 dapat mencapai performa kompetitif dengan model-model yang lebih kompleks dalam \textit{setting} konsisten (\textit{pre-training} dan \textit{data augmentation}). Untuk menangani informasi temporal dalam video, pendekatan yang menggabungkan CNN untuk ekstraksi fitur spasial dengan RNN atau LSTM untuk analisis temporal telah diusulkan dan terbukti efektif.
+
+Penelitian terbaru memfokuskan pada \textit{multi-domain awareness} untuk meningkatkan \textit{robustness} terhadap kompresi video. Wang dkk. \autocite{wang2024multi} menunjukkan bahwa analisis gabungan di domain spasial dan frekuensi dapat secara signifikan meningkatkan ketahanan model terhadap video terkompresi. Wang dkk. \autocite{wang2024multi} melaporkan bahwa model mereka yang mengintegrasikan \textit{multi-domain awareness} hanya mengalami \textit{drop} performa sebesar 3,2\% dari video \textit{raw} ke kompresi c40, dibandingkan dengan \textit{drop} 15--30\% pada model \textit{baseline} tradisional.
+
+Berdasarkan DeepfakeBench \autocite{yan2023deepfakebench} dan penelitian terbaru, berikut adalah perbandingan performa model-model SOTA:
+
+\input{table/Bab II - Studi-Literatur-1.tex}
+
+\input{table/Bab II - Studi-Literatur-2.tex}
+
+Tabel \ref{tbl:within-domain} dan \ref{tbl:cross-domain} merangkum evaluasi komprehensif dari 15 detektor \textit{deepfake} yang diimplementasikan dalam \textit{framework} DeepfakeBench. Detektor dikelompokkan menjadi tiga tipe: \textit{Naive}, \textit{Spatial}, dan \textit{Frequency}.
+
+Pada evaluasi \textit{within-domain} (FF++ c23, c40, FF-DF, F2F, FS, NT), di mana model diuji pada data yang berasal dari dataset pelatihan yang sama, sebagian besar detektor menunjukkan kinerja yang sangat baik (AUC rata-rata di atas 0,9). Model UCF mencatatkan rata-rata AUC \textit{within-domain} tertinggi sebesar 0,9527. Detektor \textit{Naive} seperti Xception menunjukkan skor yang mengejutkan tingginya (0,9450), hampir sebanding dengan metode yang lebih canggih, menunjukkan bahwa faktor-faktor seperti \textit{pre-training} dan \textit{data augmentation} sangat memengaruhi kinerja.
+
+Pada evaluasi \textit{cross-domain} (diuji pada 8 dataset eksternal seperti CelebDF-v1, DFD, DFDC, dll.), kinerja model secara umum menurun, menyoroti masalah generalisasi yang signifikan di bidang deteksi \textit{deepfake}. Model UCF menunjukkan kinerja keseluruhan terbaik, dengan AUC rata-rata di semua domain (termasuk \textit{cross-domain}) sebesar 0,7801. UCF juga mencatat peringkat \textit{Top} 3 paling sering (6 kali) di antara semua dataset pengujian. Model SPSL (\textit{Frequency Detector}) mencatatkan AUC rata-rata tertinggi khusus untuk \textit{cross-domain} sebesar 0,7875.
+
+Performa XceptionNet mendapatkan hasil tertinggi pada tipe \textit{naive} dan UCF dengan \textit{backbone} XceptionNet mendapatkan \textit{Top} 3 terbanyak untuk \textit{Within Domain Evaluation} dan \textit{Cross Domain Evaluation}. Oleh karena itu, XceptionNet menjadi \textit{State Of The Art} model deteksi \textit{deepfake} yang akan digunakan.
+
+Keunggulan utama XceptionNet adalah penggunaan \textit{depthwise separable convolution} (DSC) dibandingkan \textit{standard convolution} di model lain seperti ResNet. Chollet (2017) menunjukkan bahwa DSC mengurangi jumlah parameter sebesar $\sim$7$\times$ namun tetap menangkap fitur \textit{spatial} kompleks secara efektif. Dengan 22,9M parameter (dibanding ResNet-34 dengan 21,8M dan EfficientNet-B4 dengan 19M parameter yang hampir sama), XceptionNet menawarkan \textit{balance} terbaik antara \textit{model capacity} dan \textit{computational efficiency}, penting untuk \textit{deployment real-world} \autocite{yan2023deepfakebench}.
+
+\section{Metodologi Pengembangan Deepfake Detection}
+
+Proses deteksi video \textit{deepfake} secara keseluruhan dapat dikategorikan ke dalam enam tahap berbeda \autocite{rana2022deepfake}:
+
+\begin{enumerate}
+    \item \textbf{Pengumpulan Data (\textit{Data Collection}):} Mengumpulkan dan mengatur data video asli yang tidak terubah dan video \textit{deepfake} dilakukan pada fase awal ini \autocite{rana2022deepfake}.
+    
+    \item \textbf{Deteksi Wajah (\textit{Face Detection}):} Mengidentifikasi bagian mana dari gambar atau video yang perlu difokuskan untuk mengungkapkan karakteristik seperti usia, jenis kelamin, emosi, dll., menggunakan ekspresi wajah termasuk dalam tahap ini \autocite{rana2022deepfake}.
+    
+    \item \textbf{Ekstraksi Fitur (\textit{Feature Extraction}):} Mengekstrak berbagai fitur dari area wajah sebagai fitur kandidat untuk detektor \autocite{rana2022deepfake}. Dalam analisis data berdimensi tinggi, visualisasi, dan pemodelan, reduksi dimensi adalah \textit{preprocessing} yang luas \autocite{kaur2024deepfake}. Seleksi fitur adalah salah satu pendekatan paling sederhana untuk meminimalkan dimensionalitas. Metode ini melibatkan pemilihan hanya dimensi input yang memiliki informasi yang diperlukan untuk memecahkan masalah spesifik yang ada \autocite{kaur2024deepfake}.
+    \item \textbf{Seleksi Fitur (\textit{Feature Selection}):} Memilih dari fitur yang diekstrak yang paling berguna untuk deteksi \textit{deepfake} \autocite{rana2022deepfake}. Ekstraksi fitur adalah teknik yang lebih luas di mana seseorang mencoba membangun transformasi ruang input ke subruang berdimensi rendah sedemikian rupa sehingga sebagian besar informasi yang berkaitan dipertahankan \autocite{kaur2024deepfake}.
+    \item \textbf{Seleksi Model (\textit{Model Selection}):} Menemukan model yang sesuai dari kumpulan model yang tersedia untuk klasifikasi \autocite{rana2022deepfake}. Model-model ini termasuk model berbasis \textit{deep learning}, model berbasis \textit{machine learning}, dan model statistik \autocite{rana2022deepfake}.
+    \item \textbf{Evaluasi Model (\textit{Model Evaluation}):} Akhirnya, mengevaluasi kinerja model yang dipilih menggunakan berbagai metrik pengukuran \autocite{rana2022deepfake}.
 \end{enumerate}
-Ketidakjelasan gambar ini dapat dilihat pada garis-garis diagram yang tidak tegas dan tulisan-tulisan dalam gambar yang tampak kabur dan kurang jelas terbaca.
 
-Untuk mendapatkan gambar yang tidak kabur (\textit{blur}), langkah-langkah berikut dapat digunakan:
-\begin{enumerate}[(a)]
-\item Gambar yang didapat di suatu pustaka atau referensi sebaiknya digambar ulang, misalnya menggunakan PowerPoint, Canva, Figma, draw.io, atau yang lainnya.
-\item Jika diagram atau ilustrasi digambar menggunakan draw.io, saat gambar disimpan ke format PNG atau JPG (\textit{export as}), lakukan \textit{zoom} ke minimal 300\% (\textit{the default value is} 100\%). 
-\item Jika diagram digambar dengan menggunakan PowerPoint, gambar dapat langsung di-\textit{copy-paste} ke Word.
+Deteksi \textit{deepfake} dapat dicapai dengan menerapkan beberapa strategi ekstraksi fitur \autocite{kaur2024deepfake}. Setiap metode memiliki serangkaian manfaat dan kekurangan yang berbeda, memilih metode yang tepat didasarkan pada tuntutan khusus dari setiap tugas tertentu \autocite{kaur2024deepfake}. Ada beberapa pendekatan \textit{deep learning} yang berbeda, masing-masing telah menunjukkan kinerja yang hebat dalam ekstraksi fitur untuk deteksi \textit{deepfake} \autocite{kaur2024deepfake}.
+Literatur terkini mengklasifikasikan mekanisme pra pemrosesan video terkompresi fitur pemalsuan ke dalam empat pendekatan utama: standardisasi pipa pemrosesan, penanganan resolusi rendah, filtrasi berbasis domain frekuensi, dan augmentasi data.
+
+\begin{enumerate}
+    \item \textbf{Standardisasi Pipa Pemrosesan Data:} Proses standar ini meliputi ekstraksi \textit{frame}, deteksi wajah, dan penyelarasan wajah (\textit{face alignment}). Ketidakkonsistenan dalam konfigurasi pra-pemrosesan, seperti perbedaan jumlah \textit{frame} yang dipilih atau metode \textit{cropping}, dapat menyebabkan bias yang signifikan pada hasil deteksi. Yan dkk. \autocite{yan2023deepfakebench} menerapkan prosedur otomatis yang mencakup pemotongan wajah dengan margin tetap (misalnya 1,3) dan penyelarasan berbasis \textit{landmark} wajah untuk memastikan bahwa model hanya mempelajari fitur wajah yang relevan, bukan latar belakang.
+    \item \textbf{Penanganan Kualitas Rendah dengan Jaringan Terkaskade:} Sohaib dan Tehseen \autocite{sohaib2023forgery} mengusulkan penggunaan \textit{Multi-task Cascaded Convolutional Neural Networks} (MTCNN) sebagai solusi untuk menangani video berkualitas rendah dan beresolusi kecil (160$\times$160 piksel). MTCNN bekerja melalui tiga tahap jaringan (P-Net, R-Net, dan O-Net) untuk menyaring kandidat wajah dan memperbaiki kotak pembatas (\textit{bounding box}) secara bertahap. Pendekatan ini terbukti efektif dalam mengekstraksi wajah dari \textit{frame} video yang mengalami penurunan kualitas, sehingga memungkinkan model ekstraksi fitur spasial (seperti Xception) dan temporal (seperti LSTM) untuk bekerja pada input yang lebih akurat.
+    \item \textbf{Filtrasi Artefak Kompresi Berbasis Domain Frekuensi:} \textit{Deepfake} pada video terkompresi memiliki kemiripan struktural antara artefak pemalsuan (akibat proses \textit{up-sampling}) dan artefak kompresi (akibat kuantisasi). Untuk mengatasi masalah ini, Wang dkk. \autocite{wang2024multi} mengembangkan mekanisme \textit{Adaptive Frequency Domain Notch Filtering}. Mekanisme ini dirancang untuk menahan komponen frekuensi rendah yang memuat informasi semantik dan secara selektif menghilangkan komponen frekuensi yang terkontaminasi oleh gangguan kompresi.
+    \item \textbf{Augmentasi Data:} \textit{Data augmentation} merupakan komponen penting untuk meningkatkan generalisasi model terhadap variasi kondisi \textit{real-world}, terutama berbagai level kompresi yang ditemui di platform media sosial. DeepfakeBench \autocite{yan2023deepfakebench} menerapkan augmentasi yang umum digunakan termasuk \textit{image compression}, \textit{horizontal flip}, \textit{rotation}, \textit{Gaussian blur}, dan \textit{random brightness contrast} dalam \textit{pipeline training} standar mereka.
 \end{enumerate}
 
-\subsection{Tabel}
-Tabel ada dua jenis, yaitu tabel yang bisa termuat dalam satu halaman dan tabel yang sangat panjang sehingga tidak muat dalam satu halaman.
-\subsubsection{Tabel yang Muat dalam Satu Halaman}
-Contoh tabel dapat dilihat pada Tabel \ref{tbl:harga1} dan \ref{tbl:harga2}. Tabel dan judulnya dibuat rata kiri dan judul tabel diletakkan di atas tabel. Usahakan tabel dapat ditulis dalam satu halaman, tidak terpotong ke halaman berikutnya.
+\section{Dataset Public Deepfake}
+Komponen kritis lain dari deteksi \textit{deepfake} adalah dataset \autocite{kaur2024deepfake}. Berbagai dataset untuk studi dan eksperimen terkait \textit{deepfake} telah dibuat tersedia untuk umum \autocite{kaur2024deepfake}. Agar algoritma deteksi \textit{deepfake} efektif, mereka harus dilatih dan diuji \autocite{kaur2024deepfake}. Kurangnya dataset \textit{deepfake} atau dataset \textit{deepfake} yang terfragmentasi adalah hambatan signifikan untuk deteksi \textit{deepfake} \autocite{kaur2024deepfake}.
 
-\begin{table}[t] % pilihan opsi yang disarankan: t = top, b = bottom, h = here
-  \begin{tabular}{ | p{2cm} | p{2cm} | p{3cm} |}
-	\hline
-	Nama 	& Satuan 		& Harga \\
-	\hline
-	Buku 	& Exemplar	& 25000 \\
-	Komputer	& Unit		& 2500000 \\
-	Pensil	& Buah		& 118900 \\
-	\hline
-	\end{tabular}
-\caption{Tabel harga bahan pokok}
-\label{tbl:harga1}
-\end{table}
+\begin{enumerate}
+    \item \textbf{FaceForensics++ (FF++): \textit{Multi-Level Compression} (\textit{raw}/c23/c40)}
+    FaceForensics++ adalah dataset \textit{benchmark} utama untuk penelitian \textit{deepfake detection}, berisi 5.000 video \textit{real} dan 4.000 video \textit{fake} (total 9.000 \textit{videos}, $\sim$270 jam) dengan 1.000 individu dari YouTube \autocite{rossler2019faceforensics}. Dataset menyediakan tiga level kompresi yang sangat relevan untuk penelitian ini:
+    \begin{enumerate}[label=\Alph*.]
+        \item \textbf{\textit{Raw} (\textit{Uncompressed}):} \textit{Quality} 0 dengan \textit{entropy coding full}
+        \item \textbf{c23 (\textit{Medium Compression}):} H.264 \textit{codec} dengan QP=23 (\textit{quantization parameter}), merepresentasikan platform media sosial \textit{moderate compression} (Instagram, \textit{high-quality upload})
+        \item \textbf{c40 (\textit{High Compression}):} H.264 dengan QP=40, merepresentasikan \textit{aggressive compression} pada platform \textit{social media} dengan \textit{bandwidth limited} (TikTok, WhatsApp, \textit{video streaming})
+    \end{enumerate}
 
+    \item \textbf{Celeb-DF: \textit{High-Quality Challenging Dataset}}
+    Celeb-DF berisi 5.639 video \textit{deepfake} berkualitas tinggi dari 59 selebriti (590 \textit{real videos}), total $>$2 juta \textit{frames} \autocite{li2020celebdf}. Diproduksi menggunakan \textit{improved synthesis method} dengan \textit{resolution} 256$\times$256.
 
+    \item \textbf{WildDeepfake: \textit{In-The-Wild Validation}}
+    WildDeepfake adalah dataset yang dirancang khusus untuk merepresentasikan \textit{deepfake} \textit{in-the-wild} dengan berbagai kondisi degradasi realistis dari \textit{social media}.
 
-\begin{table}[t] % pilihan opsi yang disarankan: t = top, b = bottom, h = here
-	\begin{tabular}{ | l | c | r | }
-	\hline
-	Nama 	& Satuan 		& Harga \\
-	\hline
-	Buku 	& Exemplar	& 25000 \\
-	Komputer	& Unit		& 2500000 \\
-	Pensil	& Buah		& 118900 \\
-	\hline
-	\end{tabular}
-\caption{Tabel harga bahan sekunder}
-\label{tbl:harga2}
-\end{table}
+    \item \textbf{DFDC: \textit{Deepfake Detection Challenge Dataset}}
+    DFDC adalah dataset berskala besar dari \textit{Deepfake Detection Challenge}, berisi 128.154 total \textit{videos} (23.654 \textit{real}, 104.500 \textit{fake}) dari 960 subjek yang berbeda. Dataset DFDC menggunakan 8 metode sintesis yang berbeda.
+\end{enumerate}
 
-% -- Example of importing table from external file --
-\subsubsection{Mengimpor Tabel dari Berkas Eksternal}
+\input{table/Bab II - Studi-Literatur-3.tex}
+Empat dataset dalam Tabel \ref{tbl:dataset-comparison} cocok untuk digunakan dalam proses pengembangan dan pelatihan model deteksi \textit{deepfake} yang berfokus pada video berkualitas rendah dan mengutamakan \textit{fairness}.
 
-Tabel \ref{tbl:harga3} diimpor dari berkas eksternal \textit{table/tabel1.tex} menggunakan perintah \textit{input}. 
-Dengan demikian, jika tabel tersebut perlu diubah, cukup mengubah pada berkas eksternal tersebut tanpa perlu mengubah pada berkas utama ini.
+\section{Metriks Evaluasi}
 
-\input table/tabel1.tex
-
-
-% -- Example of long table --
-\subsubsection{Tabel yang Sangat Panjang}
-Jika tabel terlalu panjang sehingga tidak muat dalam satu halaman, gunakan paket 
-\textit{longtable} untuk membuat tabel yang dapat terpotong ke halaman berikutnya, 
-seperti pada Tabel \ref{tbl:longtable1}.
-
-\begin{longtable}{@{\extracolsep{\fill}} l c r r}
-\caption{Comprehensive Data Table Example}\label{tbl:longtable1} \\
-\midrule
-\textbf{ID} & \textbf{Name} & \textbf{Score} & \textbf{Rank} \\
-\midrule
-\endfirsthead
-
-\caption[]{Comprehensive Data Table Example (lanjutan)} \\
-\midrule
-\textbf{ID} & \textbf{Name} & \textbf{Score} & \textbf{Rank} \\
-\midrule
-\endhead
-
-\midrule
-\multicolumn{4}{r}{\textit{Bersambung ke halaman berikutnya}} \\
-%\bottomrule
-\endfoot
-
-\midrule
-\endlastfoot
-
-% === Table Data ===
-1 & Alice Smith & 89 & 5 \\
-2 & Bob Johnson & 93 & 3 \\
-3 & Carol Davis & 95 & 2 \\
-4 & Daniel Wilson & 88 & 6 \\
-5 & Eve Thompson & 97 & 1 \\
-6 & Frank Brown & 85 & 7 \\
-7 & Grace Lee & 91 & 4 \\
-8 & Henry Miller & 80 & 9 \\
-9 & Irene Garcia & 83 & 8 \\
-10 & Jack Robinson & 78 & 10 \\
-% Repeat with more rows to make it long
-11 & Kevin Harris & 76 & 11 \\
-12 & Laura Martin & 75 & 12 \\
-13 & Michael Clark & 74 & 13 \\
-14 & Natalie Lewis & 73 & 14 \\
-15 & Olivia Walker & 72 & 15 \\
-16 & Peter Hall & 71 & 16 \\
-17 & Quinn Allen & 70 & 17 \\
-18 & Rachel Young & 69 & 18 \\
-19 & Samuel King & 68 & 19 \\
-20 & Tina Wright & 67 & 20 \\
-21 & Uma Scott & 66 & 21 \\
-22 & Victor Green & 65 & 22 \\
-23 & Wendy Adams & 64 & 23 \\
-24 & Xavier Nelson & 63 & 24 \\
-25 & Yolanda Carter & 62 & 25 \\
-26 & Zachary Perez & 61 & 26 \\
-27 & Amelia Baker & 60 & 27 \\
-28 & Benjamin Rivera & 59 & 28 \\
-29 & Charlotte Rogers & 58 & 29 \\
-30 & David Murphy & 57 & 30 \\
-31 & Ethan Cooper & 56 & 31 \\
-32 & Fiona Reed & 55 & 32 \\
-33 & George Bailey & 54 & 33 \\
-34 & Hannah Cox & 53 & 34 \\
-35 & Isaac Howard & 52 & 35 \\
-36 & Julia Ward & 51 & 36 \\
-37 & Kyle Flores & 50 & 37 \\
-38 & Lily Bell & 49 & 38 \\
-39 & Mason Sanders & 48 & 39 \\
-40 & Nora Patterson & 47 & 40 \\
-41 & Owen Ramirez & 46 & 41 \\
-42 & Penelope Torres & 45 & 42 \\
-43 & Quentin Foster & 44 & 43 \\
-44 & Rebecca Gonzales & 43 & 44 \\
-45 & Sebastian Bryant & 42 & 45 \\
-46 & Taylor Alexander & 41 & 46 \\
-47 & Ursula Russell & 40 & 47 \\
-48 & Vincent Griffin & 39 & 48 \\
-49 & William Diaz & 38 & 49 \\
-50 & Zoe Simmons & 37 & 50 \\
-% (You can easily extend this list to hundreds of rows)
-\end{longtable}
-
-\subsubsection{Beberapa Contoh Penulisan Rumus atau Persamaan Matematika Menggunakan LaTeX Termasuk Penomorannya}
-Contoh rumus matematika dapat ditulis seperti pada Persamaan \ref{eq:contoh1} di bawah ini. 
-Penomoran persamaan diletakkan di sebelah kanan, dan rumus ditulis dalam mode \textit{display math}.
+\subsection{Metriks Standar}
+\textbf{\textit{Area Under Curve} (AUC):} AUC adalah metrik kinerja yang mengevaluasi kemampuan model untuk membedakan nyata vs \textit{deepfake}. AUC mengukur area di bawah kurva ROC yang menggambarkan hubungan antara \textit{True Positive Rate} (TPR) dan \textit{False Positive Rate} (FPR) pada berbagai nilai \textit{threshold}. Nilai AUC berkisar dari 0 hingga 1, di mana nilai 0,5 menunjukkan klasifikasi acak dan nilai 1 menunjukkan klasifikasi sempurna.
+\textbf{F1-\textit{Score}:} F1-\textit{Score} adalah \textit{harmonic mean} dari \textit{precision} dan \textit{recall}, memberikan ukuran tunggal yang menyeimbangkan kedua metrik \autocite{rana2022deepfake}. F1-\textit{Score} dapat dihitung dengan rumus:
 \begin{equation}
-E = mc^2
-\label{eq:contoh1}
+    \text{F1-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+    \label{eq:f1score}
+\end{equation}
+F1-\textit{Score} berguna ketika ada \textit{trade-off} antara \textit{precision} dan \textit{recall} \autocite{rana2022deepfake}.
+
+\subsection{Metriks Robustness}
+\textit{Performance Drop Metric} mengukur degradasi performa model ketika diaplikasikan pada video dengan level kompresi berbeda. Metrik ini dihitung sebagai perbedaan absolut dalam AUC antara video tidak terkompresi dan video terkompresi, dengan formula persentase \textit{drop}:
+\begin{equation}
+    \text{Drop (\%)} = \frac{\text{AUC}_{\text{raw}} - \text{AUC}_{\text{compressed}}}{\text{AUC}_{\text{raw}}} \times 100
+    \label{eq:drop}
 \end{equation}
 
-Contoh lain penulisan rumus matematika yang lebih kompleks dapat ditulis seperti pada Persamaan \ref{eq:rumus2}.
+\subsection{Metriks Fairness}
+\textit{Equal Opportunity Difference} (EOD) mengukur perbedaan dalam \textit{True Positive Rate} (TPR) antara kelompok demografis yang berbeda, dengan formula:
+\begin{equation}
+    \text{EOD} = |\text{TPR}{\text{EtnisX}} - \text{TPR}{\text{EtnisY}}|
+    \label{eq:eod}
+\end{equation}
+Interpretasinya adalah EOD = 0 menunjukkan \textit{fairness} sempurna dengan performa yang setara antar kelompok, dan semakin rendah nilai EOD, semakin \textit{fair} model tersebut \autocite{ju2024improving}. Tiga metrik \textit{fairness} utama dalam evaluasi, yaitu: (1) \textit{Gap in False Positive Rate} (GFPR) yang mengukur perbedaan maksimum dalam FPR antar kelompok, (2) \textit{Equal False Positive Rate} (EFPR) yang mengevaluasi disparitas FPR secara keseluruhan, dan (3) \textit{Equal Odds} (EO) yang mempertimbangkan baik TPR maupun FPR antar kelompok.
 
-\begin{align}
-f(x) &= ax^2 + bx + c \\
-f'(x) &= \frac{d}{dx}(ax^2 + bx + c) \notag \\ % tidak menampilkan nomor pada baris ini
-      &= 2ax + b \label{eq:rumus2}
-\end{align}
+\section{Research Gap}
+Meskipun telah ada kemajuan signifikan dalam deteksi \textit{deepfake}, beberapa \textit{research gap} masih tetap ada yang perlu diatasi untuk meningkatkan efektivitas sistem deteksi di dunia nyata:
 
-Jika rumus terlalu panjang untuk ditulis dalam satu baris, gunakan lingkungan \textit{multline} seperti pada Persamaan \ref{eq:rumus3} di bawah ini.
-\begin{multline} 
-y = a_0 + a_1x + a_2x^2 + a_3x^3 + a_4x^4 + a_5x^5 + a_6x^6 + a_7x^7 \\
-    + a_8x^8 + a_9x^9 + a_{10}x^{10} \label{eq:rumus3}
-\end{multline}
+\textbf{Masalah Generalisasi:} Sebagian besar metode deteksi \textit{deepfake} saat ini mengalami masalah \textit{overfitting} pada data pelatihan dan kurangnya generalisasi di berbagai dataset dan model generatif \autocite{kaur2024deepfake}. Algoritma deteksi \textit{deepfake} yang ada tidak dapat melakukan generalisasi dengan baik di seluruh dataset dan jenis \textit{deepfake} baru \autocite{kaur2024deepfake}. Banyak teknik deteksi yang diusulkan dibangun di sekitar pembelajaran yang diawasi, yang kemungkinan akan bekerja lebih baik pada dataset mereka sendiri \autocite{kaur2024deepfake}. Penelitian tentang algoritma deteksi yang ada menunjukkan bahwa kemampuan generalisasi mereka masih belum cukup baik untuk deteksi \textit{cross-dataset} \autocite{kaur2024deepfake}.
 
-Jika ada penurunan rumus yang terdiri dari beberapa baris, namun tidak memerlukan penomoran pada setiap baris, gunakan lingkungan \textit{align*}, misalnya:
+\textbf{Kesenjangan Kinerja Lab vs \textit{In the Wild}:} Model deteksi \textit{deepfake} menunjukkan kinerja yang sangat baik dalam kondisi laboratorium yang terkontrol, tetapi seringkali mengalami penurunan kinerja yang signifikan ketika dihadapkan pada data ``\textit{in the wild}'' \autocite{kaur2024deepfake}. \textit{Deepfake} yang ditemui pada penggunaan sehari-hari, seperti di platform media sosial, adalah kualitas rendah dan dengan manipulasi yang lebih kompleks, misalnya video yang melibatkan beberapa subjek, oklusi, atau kompresi berat \autocite{alrashoud2025deepfake}. Sebagian besar dataset yang tersedia secara publik yang umum digunakan didominasi oleh video \textit{deepfake} resolusi tinggi yang telah dibuat dalam lingkungan yang sangat terkontrol dan gagal mewakili kompleksitas penuh dan variabilitas \textit{deepfake} dunia nyata \autocite{alrashoud2025deepfake}.
 
-\begin{align*} 
-S &= \sum_{i=1}^{n} i^2 \\
-  &= 1^2 + 2^2 + 3^2 + \cdots + n^2 \\
-  &= \frac{n(n + 1)(2n + 1)}{6}
-\intertext{Contoh lainnya adalah rumus untuk mencari nilai rata-rata fungsi $f(x)$ pada interval $[p, q]$:}
-\bar{f} &= \frac{1}{q - p} \int_{p}^{q} f(x) \, dx \\
-        &= \frac{1}{q - p} \int_{p}^{q} (ax^2 + bx + c) \, dx \\
-        &= \frac{1}{q - p} \left[ \frac{a}{3}x^3 + \frac{b}{2}x^2 + cx \right]_p^q \\
-        &= \frac{a(q^3 - p^3)}{3(q - p)} + \frac{b(q^2 - p^2)}{2(q - p)} + c \label{eq:rumus4}
-\end{align*}
+\textbf{Bias \textit{Racial} dan \textit{Fairness}:} Risiko meningkatkan bias terhadap atribut tertentu, termasuk etnis, gender, dan usia, memiliki konsekuensi asli yang dapat menyebabkan profil rasial dan diskriminasi jika digunakan dalam aplikasi dunia nyata \autocite{kaur2024deepfake}. Kemampuan model dalam melakukan generalisasi pada data yang tidak terlihat menjadi tantangan yang lebih besar ketika kualitas dan ukuran data terbatas \autocite{kaur2024deepfake}. Dataset pelatihan dan \textit{benchmark} harus mencakup keragaman gender, usia, ras, dan skenario untuk mengatasi masalah bias ini \autocite{alrashoud2025deepfake}.
 
-
-
-\subsection{Algoritma, Pseudocode, atau Kode}
-Contoh penulisan algoritma atau pseudocode dapat ditulis seperti pada Kode \ref{alg:contoh1} di bawah ini. 
-Gunakan paket \textit{listings} untuk menulis source code dalam bahasa pemrograman tertentu, seperti pada Kode \ref{lst:contoh1}. 
-
-
-% -- Example of pseudocode and source code listing --
-% -- Gunakan minipage agar listing tidak terpotong ke halaman berikutnya --
-\begin{minipage}{\textwidth} 
-\begin{lstlisting}[frame=lines, captionpos=t, caption={Contoh pseudocode}, label={alg:contoh1}]
-ALGORITHM HelloWorld
-   PRINT "Hello, World!"
-END ALGORITHM
-\end{lstlisting}
-\end{minipage}
-
-\begin{minipage}{\textwidth}
-\begin{lstlisting}[language=Python, frame=single, caption={Contoh source code Python}, captionpos=t, label={lst:contoh1}]
-def hello_world():
-    print("Hello, World!")       
-hello_world()
-\end{lstlisting}
-\end{minipage}
-
-
-\section{Beberapa Kesalahan Penulisan yang Sering Terjadi}
-\subsection{Penggunaan Kata "di mana" atau "dimana"}
-Banyak yang menuliskan kata "di mana" atau "dimana" sebagai pengganti kata "which" dalam bahasa Inggris. 
-Padahal, penggunaan kata "di mana" atau "dimana" tidak tepat dalam konteks tersebut. Demikian juga untuk kata serupa, misalnya "yang mana".
-Kata "di mana" atau "dimana" ini harus diganti dengan kata lain, seperti "dengan", "tempat", "yang", dan sebagainya tergantung kalimatnya.
-Penjelasan lengkap dapat dilihat pada \autocite{BPBI}.
-
-\subsection{Penggunaan Kata "sedangkan" dan "sehingga"}
-
-\begin{table}[t]
-  \begin{tabular}{|c|l|l|}
-  \hline
-  Kata & Salah & Benar \\ \hline
-  sedangkan & \begin{tabular}[c]{@{}c@{}}Sedangkan sistem lama masih\\ digunakan oleh banyak pengguna.\end{tabular} & \begin{tabular}[c]{@{}c@{}}Sistem lama masih digunakan\\ oleh banyak pengguna,\\ sedangkan sistem baru belum siap.\end{tabular} \\ \hline
-  sehingga & \begin{tabular}[c]{@{}c@{}}Sehingga sistem lama masih\\ digunakan oleh banyak pengguna.\end{tabular} & \begin{tabular}[c]{@{}c@{}}Sistem lama masih digunakan\\ oleh banyak pengguna sehingga\\ sistem baru belum siap.\end{tabular} \\ \hline
-  \end{tabular}
-  \caption{Contoh penggunaan kata "sedangkan" dan "sehingga"}
-  \label{tbl:sedangkan_sehingga}
-\end{table}
-
-Kata "sedangkan" dan "sehingga" adalah kata hubung atau konjungsi. 
-Konjungsi adalah kata atau ungkapan yang menghubungkan satuan bahasa 
-(kata, frasa, klausa, dan kalimat). 
-Konjungsi dapat dibagi menjadi konjungsi intrakalimat dan antarkalimat.  
-Kata "sedangkan" menghubungkan dua klausa yang bersifat kontrasif, 
-sedangkan "sehingga" menghubungkan dua klausa yang bersifat kausal. 
-Dalam ragam formal, kata hubung “sedangkan” dan “sehingga” hanya dapat digunakan 
-sebagai konjungsi intrakalimat sehingga kedua konjungsi itu \textbf{tidak dapat diletakkan pada awal kalimat}.
-Selain itu, penggunaan kata "sedangkan" harus didahului oleh koma (,), sedangkan kata "sehingga" tidak perlu didahului oleh koma (,).
-Contoh penggunaan yang benar dan salah dapat dilihat pada Tabel \ref{tbl:sedangkan_sehingga}.
-
-
-\subsection{Penggunaan Istilah yang Tidak Baku}
-Ada beberapa istilah yang sering digunakan dalam pembicaraan sehari-hari, tetapi tidak baku dalam penulisan ilmiah.
-Beberapa istilah tersebut antara lain:
-\begin{enumerate}
-  \item analisa $\rightarrow$ analisis
-  \item eksisting atau existing $\rightarrow$ yang ada atau saat ini
-  \item bisnis proses $\rightarrow$ proses bisnis
-  \item user $\rightarrow$ pengguna
-  \item system $\rightarrow$ sistem
-  \item database $\rightarrow$ basis data
-  \item aktifitas $\rightarrow$ aktivitas
-  \item efektifitas $\rightarrow$ efektivitas
-  \item sosial media $\rightarrow$ media sosial
-\end{enumerate}
-
-\subsection{Pemisah Desimal dan Ribuan}
-Tanda pemisah desimal dalam bahasa Indonesia adalah tanda koma, contoh:
-\begin{enumerate}
-  \item (Salah) Akurasi naik menjadi 50.6\% 
-  \item (Benar) Akurasi naik menjadi 50,6\% 
-\end{enumerate}
-
-\subsection{Daftar atau \textit{List}}
-Ada beberapa aturan penulisan daftar atau \textit{list} yang perlu diperhatikan, antara lain:
-\begin{enumerate}[a)]
-\item Jika memungkinkan, hindari penggunaan “bullet points” atau sejenisnya. Sebaiknya, gunakan angka (1, 2, 3, ...) atau huruf (a, b, c, …). Dengan demikian, pembaca dapat dengan mudah melihat jumlah \textit{item} atau \textit{list}. 
-\item Jika dalam daftar hanya ada satu item, tidak perlu menggunakan nomor urut.
-\item Penjelasan atau deskripsi suatu item sebaiknya menyatu dengan judul item tersebut, tidak berbeda halaman. Contoh yang salah: judul item ada di halaman 10, namun deskripsinya di halaman 11. Sebaiknya pindahkan judul tersebut ke halaman 11.
-\item Jika penjelasan atau deskripsi suatu item cukup panjang, misalnya lebih dari 1 halaman atau terdiri atas beberapa paragraf, sebaiknya setiap item tersebut dijadikan judul subbab, kecuali jika level subbab sudah mencapai level 4. 
-\end{enumerate}
-
-\subsection{Penggunaan Kata "masing-masing" dan "setiap"}
-Kata “masing-masing” digunakan di belakang kata yang diterangkan, misalnya 
-"Setiap proses menggunakan algoritma masing-masing". Kata “tiap-tiap” atau “setiap”
-ditempatkan di depan kata yang diterangkan, misalnya
-"Setiap proses menggunakan algoritma tertentu".
+\textbf{\textit{Robustness} pada Konten Berkualitas Rendah atau Terkompresi:} Teknik berbasis visual cenderung berkinerja baik pada video resolusi tinggi tetapi berjuang ketika diterapkan pada konten berkualitas rendah, di mana artefak kompresi dan oklusi menutupi anomali visual yang diandalkan model \autocite{alrashoud2025deepfake}. Kinerja deteksi terdegradasi secara signifikan dalam skenario yang melibatkan media terkompresi atau ter-okklusi \autocite{alrashoud2025deepfake}. Meskipun metode deteksi berbasis frekuensi telah menunjukkan ketahanan yang lebih besar dalam kondisi serupa, masih diperlukan penelitian lebih lanjut untuk meningkatkan \textit{robustness} di berbagai kondisi kualitas \autocite{alrashoud2025deepfake}.

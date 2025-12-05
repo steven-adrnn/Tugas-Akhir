@@ -3,36 +3,169 @@
 % ==========================================
 \chapter{PENDAHULUAN}
 \label{chap:pendahuluan}
+
 % --- Latar Belakang ---
 \section{Latar Belakang}
-Latar Belakang menjelaskan dasar pemikiran, motivasi, kebutuhan, alasan, atau urgensi pemilihan masalah tugas akhir. Subbab ini berisi penjelasan ringkas tentang kondisi atau situasi yang ada saat ini terkait dengan topik yang dibahas. Tujuan utamanya adalah untuk memberikan informasi secukupnya kepada pembaca agar memahami topik yang akan dibahas. Dalam subbab ini, jelaskan hal-hal berikut ini:
-\begin{enumerate}
-\item	Kondisi atau situasi topik yang dibahas beserta permasalahannya, misalnya tentang pengelolaan informasi di puskesmas daerah pedesaan dan masalah yang dihadapi.
-\item	Berbagai solusi yang telah diterapkan atau solusi yang tersedia dan memungkinkan untuk diterapkan untuk menyelesaikan masalah tersebut.
-\end{enumerate}
+
+Kecerdasan buatan atau \textit{Artificial Intelligence} (AI) telah mengalami perkembangan pesat dalam dekade terakhir, terutama dalam bidang \textit{deep learning}. Salah satu produk yang paling menonjol dan berpotensi disruptif dari kemajuan ini adalah teknologi \textit{deepfake}. Istilah \textit{deepfake} merupakan gabungan dari \textit{deep learning} dan \textit{fake}, yang merujuk pada konten audio atau video sintetis di mana wajah atau suara seseorang digantikan dengan milik orang lain secara sangat realistis \autocite{alrashoud2025deepfake}. Teknologi ini pada dasarnya bekerja menggunakan arsitektur \textit{deep learning} seperti \textit{Generative Adversarial Networks} (GANs) atau \textit{autoencoder}.
+
+Kemajuan teknologi \textit{deepfake} yang pesat telah menciptakan dilema signifikan. Di satu sisi, teknologi ini memiliki potensi positif dalam industri film, gim, dan edukasi. Namun di sisi lain, kemampuannya untuk menghasilkan konten yang nyaris sempurna telah membuka pintu bagi berbagai bentuk penyalahgunaan. Secara global, \textit{deepfake} telah menjadi senjata utama dalam penyebaran disinformasi politik, pencemaran nama baik, dan pembuatan konten pornografi non-konsensual \autocite{banerjee2024survey}. Di Indonesia, negara dengan salah satu jumlah pengguna media sosial terbesar di dunia, risikonya menjadi semakin besar. Tingginya penetrasi internet dan masifnya berbagi informasi di berbagai platform menciptakan lingkungan yang subur untuk penyebaran konten \textit{deepfake} secara viral, yang berpotensi mengganggu stabilitas sosial dan politik, terutama pada konten yang berkaitan dengan pemerintah.
+
+Tantangan utama dalam deteksi saat ini bersifat multifaset. Pertama, mayoritas konten video yang dibagikan melalui platform media sosial mengalami proses kompresi yang agresif untuk menghemat lebar pita (\textit{bandwidth}). Proses kompresi ini sering kali menghilangkan atau merusak artefak-artefak halus seperti \textit{face warping artifacts} atau inkonsistensi resolusi antara area wajah yang dimanipulasi dan sekitarnya, yang menjadi petunjuk utama bagi model deteksi \autocite{alrashoud2025deepfake}. Banyak model deteksi yang ada saat ini menunjukkan performa yang sangat tinggi di lingkungan laboratorium, namun kinerjanya menurun secara signifikan ketika dihadapkan pada video ``di kehidupan nyata'' (\textit{in the wild}). Sebagai contoh, model pemenang kompetisi \textit{DeepFake Detection Challenge} (DFDC) yang mencapai akurasi 82.56\% pada set data publik, hanya mampu mencapai 65\% pada data ``\textit{in the wild}'' yang tersembunyi \autocite{khan2025survey}. Hal ini menunjukkan adanya masalah generalisasi, di mana model gagal beradaptasi dengan variasi yang tidak ada dalam data latihnya \autocite{banerjee2024survey}. Masalah lain adalah bias dalam dataset yang ada. Sebagian besar dataset publik seperti DFDC dan FaceForensics++ didominasi oleh individu dari ras Kaukasia. Padahal, fitur-fitur wajah (\textit{racial features}) memiliki perbedaan antar etnis, yang dapat memengaruhi kinerja detektor.
+
+Untuk mengatasi ancaman \textit{deepfake}, berbagai pendekatan deteksi telah dikembangkan oleh komunitas riset. Pendekatan awal berfokus pada artefak visual seperti ketidakkonsistenan warna, pencahayaan, atau pose kepala. Seiring waktu, pendekatan berbasis \textit{deep learning}, khususnya menggunakan \textit{Convolutional Neural Networks} (CNNs), telah menjadi standar. Beberapa arsitektur CNN yang populer digunakan dan menunjukkan hasil yang menjanjikan antara lain XceptionNet, EfficientNet, InceptionV3, dan VGG16 \autocite{khan2025survey, sohaib2023forgery}. Untuk menangani video, arsitektur yang menggabungkan CNN untuk ekstraksi fitur spasial (dari setiap \textit{frame}) dengan \textit{Recurrent Neural Networks} (RNNs) seperti \textit{Long Short-Term Memory} (LSTM) untuk menganalisis inkonsistensi temporal (antar \textit{frame}) juga telah diusulkan \autocite{sohaib2023forgery, alrashoud2025deepfake}. Selain pendekatan visual, metode yang lebih inovatif mulai dieksplorasi. Penelitian FakeCatcher mengusulkan penggunaan sinyal biologis seperti \textit{photoplethysmography} (PPG) yang diekstrak dari video untuk mendeteksi keaslian, dengan asumsi bahwa sinyal-sinyal ini tidak terjaga secara spasial dan temporal dalam konten palsu \autocite{ciftci2020fakecatcher}. Meskipun solusi-solusi ini menunjukkan performa tinggi di lingkungan laboratorium, tantangan terkait generalisasi terhadap metode \textit{deepfake} baru, ketahanan terhadap kompresi video, dan efektivitas pada data ``\textit{in the wild}'' masih menjadi batasan utama \autocite{banerjee2024survey}.
+
+Berdasarkan paparan masalah di atas, terlihat jelas adanya kesenjangan (\textit{gap}) signifikan antara kemampuan teknologi deteksi \textit{deepfake} yang ada dengan tantangan yang dihadapi di dunia nyata, khususnya dalam konteks Indonesia. Model-model deteksi yang ada saat ini sering kali tidak efektif ketika dihadapkan pada konten video yang terkompresi di media sosial dan belum teruji kemampuannya pada subjek orang Indonesia dengan karakteristik wajah dan bahasa yang unik. Kegagalan generalisasi model pada data yang tidak terlihat (\textit{unseen data}) dan penurunan performa pada video berkualitas rendah adalah masalah yang berulang kali dilaporkan dalam literatur \autocite{khan2025survey, sohaib2023forgery}. Oleh karena itu, penelitian ini menjadi penting dan mendesak untuk dilakukan. Pengembangan sebuah model deteksi \textit{deepfake} yang secara spesifik dirancang untuk bekerja secara efektif pada konten video Indonesia yang telah mengalami kompresi akan menyediakan alat praktis yang sangat dibutuhkan untuk memerangi disinformasi dan penyalahgunaan teknologi AI di Indonesia.
 
 % --- Rumusan Masalah ---
 \section{Rumusan Masalah}
-Rumusan Masalah berisi masalah utama yang dibahas dalam tugas akhir. Rumusan masalah yang baik memiliki struktur sebagai berikut:
+
+Rumusan masalah ini bertujuan untuk memecahkan kesenjangan fungsional (\textit{fungsional gap}) dan kesenjangan representasi (\textit{representational gap}) yang teridentifikasi dalam latar belakang, sejalan dengan tujuan pengembangan model deteksi \textit{deepfake} video terkompresi berbahasa Indonesia:
+
 \begin{enumerate}
-\item	Pokok persoalan dari kondisi atau situasi yang ada saat ini. Dengan kata lain, jelaskan kelemahan atau kekurangan dari kondisi, situasi, atau solusi yang dijelaskan pada latar belakang. Ini merupakan pokok rumusan masalah.
-\item	Elaborasi lebih lanjut urgensi penyelesaian masalah tersebut (mengapa penting untuk diselesaikan dan akibat yang dapat terjadi jika tidak diselesaikan).
-\item	Usulan singkat terkait dengan solusi yang ditawarkan untuk menyelesaikan persoalan.
-Penting untuk diperhatikan bahwa persoalan yang dideskripsikan pada subbab ini akan dipertanggungjawabkan di bab Evaluasi (apakah terselesaikan atau tidak).
+    \item Bagaimana merancang dan mengoptimalkan arsitektur model untuk mencapai ketahanan (\textit{robustness}) tertinggi dan memitigasi penurunan kinerja dalam mendeteksi \textit{deepfake} pada video yang mengalami kompresi atau penurunan kualitas dari platform media sosial?
+    
+    \item Sejauh mana model deteksi yang dikembangkan dapat menunjukkan kemampuan generalisasi yang efektif dan akurat ketika diuji pada konten \textit{deepfake} video dengan variasi fitur etnis Indonesia (non-Kaukasia).
+    
+    \item Bagaimana perbandingan metrik kinerja kuantitatif (termasuk Akurasi, AUC, dan F1-\textit{score}) model yang diusulkan dengan model \textit{state-of-the-art} (SOTA) yang relevan, dalam hal efektivitas deteksi \textit{deepfake} pada video berbahasa Indonesia yang telah terkompresi, sehingga dapat diukur kesiapan implementasinya di lingkungan dunia nyata (\textit{in the wild})?
 \end{enumerate}
 
 % --- Tujuan ---
 \section{Tujuan}
-Tuliskan tujuan utama dan/atau tujuan detail yang akan dicapai dalam pelaksanaan tugas akhir. Fokuskan pada hasil akhir yang ingin diperoleh setelah tugas akhir diselesaikan, terkait dengan penyelesaian persoalan pada rumusan masalah. Penting untuk diperhatikan bahwa tujuan yang dideskripsikan pada subbab ini akan dipertanggungjawabkan di akhir pelaksanaan tugas akhir apakah tercapai atau tidak. Tuliskan kriteria keberhasilan tugas akhir ini.
+
+Tujuan utama dari penelitian ini adalah mengembangkan, menguji, dan mengevaluasi model deteksi \textit{deepfake} yang dioptimalkan secara spesifik untuk mengatasi tantangan penurunan kualitas video dan kompresi, serta memiliki kemampuan generalisasi yang efektif pada subjek konten video Indonesia.
+
+Kriteria keberhasilan ini berfungsi sebagai tolok ukur spesifik untuk menilai keberhasilan model yang dikembangkan dalam menyelesaikan masalah yang dirumuskan:
+
+\begin{enumerate}
+    \item \textbf{Keunggulan Kinerja pada Video Terkompresi:} Model yang dikembangkan mencapai nilai F1-\textit{score} dan AUC yang melampaui kinerja model \textit{baseline} SOTA yang diuji ketika dievaluasi pada dataset konten video Indonesia yang telah disimulasikan kompresi atau penurunan kualitasnya.
+    
+    \item \textbf{Validasi Ketahanan (\textit{Robustness}) Terhadap Degradasi:} Model harus menunjukkan penurunan kinerja yang signifikan lebih kecil dibandingkan model SOTA/\textit{baseline} saat diuji pada berbagai tingkat dan jenis kompresi video (simulasi video \textit{low-quality}).
+    
+    \item \textbf{Pembuktian Generalisasi Lintas Etnis:} Terdapat demonstrasi dan analisis yang membuktikan bahwa model tidak menunjukkan bias substansial dan memiliki tingkat akurasi yang konsisten tinggi saat diuji pada sub-kelompok data \textit{deepfake} dengan fitur etnis Indonesia.
+\end{enumerate}
 
 % --- Batasan Masalah ---
 \section{Batasan Masalah}
-Tuliskan batasan-batasan yang diambil dalam pelaksanaan tugas akhir. Batasan ini dapat dihindari (bersifat opsional, tidak perlu ada) jika topik atau judul tugas akhir dibuat cukup spesifik.
+
+Berikut merupakan batasan yang ditetapkan untuk memfokuskan ruang lingkup dan memastikan hasil dari tugas akhir ini relevan dengan tujuan yang ditetapkan.
+
+\begin{enumerate}
+    \item Tugas akhir ini dikerjakan secara berkelompok yang terdiri dari 3 orang mahasiswa, yaitu Alvin Fadhilah Akmal (NIM 18222079), Harry Truman Suhalim (NIM 18222081), dan Steven Adrian Corne (NIM 18222101). Adapun pembagian fokus dari ketiga mahasiswa tersebut ialah Harry fokus pada dataset \textit{deepfake}, dan Steven fokus pada model untuk mendeteksi \textit{deepfake}, Alvin fokus pada \textit{browser extension}.
+    
+    \item Batas minimal kualitas video yang akan dijadikan percobaan yaitu 144P dan batas maksimal yaitu 720P.
+    
+    \item Deteksi hanya terbatas pada konten video orang Indonesia yang berbicara bahasa Indonesia.
+    
+    \item Deteksi hanya dilakukan pada bagian wajah saja bukan \textit{full-body}.
+\end{enumerate}
 
 % --- Metodologi Pengerjaan TA ---
 \section{Metodologi}
-Tuliskan semua tahapan yang akan dilalui selama pelaksanaan tugas akhir. Tahapan ini spesifik untuk menyelesaikan persoalan tugas akhir. Khusus untuk penyusunan proposal ini, jelaskan secara detail:
+
+Tahapan yang akan dilalui selama pelaksanaan tugas akhir ini terdiri dari tiga bagian, yaitu:
+
+\subsection{Perumusan masalah awal}
+
+Pada tahapan ini, dilakukan identifikasi masalah awal dengan cara \textit{brainstorming} bersama dengan seluruh anggota kelompok tugas akhir untuk menentukan masalah yang akan diangkat menjadi topik tugas akhir. Bermula dari pengamatan salah seorang anggota kelompok, terkait sulit membedakan berita mana yang \textit{hoax} dan berita mana yang asli. Seluruh anggota kelompok mengalami hal yang sama, dikarenakan berita \textit{hoax} terlalu luas maka kami menyepakati untuk mendeteksi \textit{hoax} berupa \textit{deepfake}.
+
+Untuk mempelajari tentang \textit{deepfake} terutama dalam konteks \textit{hoax} kami melakukan riset lebih lanjut. Akhirnya ditemukan data dan fakta bahwa \textit{deepfake} saat ini sering kali digunakan untuk menyebarkan \textit{hoax} dan ditemukan juga beberapa jurnal yang membahas \textit{deepfake}. Data dan informasi yang didapat dari jurnal tersebut akhirnya memperkuat masalah yang ingin kami selesaikan dikarenakan dalam beberapa jurnal disebutkan bahwa model deteksi \textit{deepfake} yang mereka miliki belum dapat mendeteksi video dengan kualitas rendah dan juga model kurang relevan digunakan apabila konteks \textit{deepfake} di Indonesia.
+
+\subsection{Pencarian dan Penulisan Studi Literatur}
+
+Penentuan teori-teori yang dirasa perlu dalam penulisan tugas akhir ini dilakukan dengan mengidentifikasikan hal-hal seputar fokus yang dibahas oleh setiap anggota kelompok tugas akhir. Tugas akhir ini fokus pada model deteksi sehingga teori-teori yang dibutuhkan adalah teori seputar model deteksi yang digunakan, performa model dalam berbagai kondisi, serta validasi kinerja model.
+
+Penelusuran pustaka lebih dalam terkait setiap penelitian terdahulu yang dilakukan melalui internet. Untuk setiap teori, dilakukan pencarian terhadap jurnal-jurnal yang membahas spesifik terkait teori tersebut. Kata kunci pencarian yang digunakan antara lain ``\textit{deepfake detection}'', ``\textit{racial feature in deepfake detection}'', ``\textit{video compression}'', dan ``\textit{low quality video}''. Seluruh proses ini didokumentasikan dalam sebuah \textit{literature review matrix} untuk memetakan sumber, metodologi, dan temuan utama.
+
+\subsection{Pengembangan Model}
+
+Tahap pengembangan model merupakan inti dari penelitian ini, di mana model \textit{deep learning} yang optimal dirancang, dilatih, dan dievaluasi untuk memenuhi kriteria ketahanan terhadap kompresi dan efektivitas generalisasi pada konteks video Indonesia.
+
+\subsubsection{Persiapan dan Pra-Pemrosesan Data}
+
+Tahap ini berfokus pada standardisasi dan peningkatan kualitas dataset sebelum pelatihan, dengan asumsi dataset video terkompresi berbahasa Indonesia telah tersedia.
+
 \begin{enumerate}
-\item	Tahapan investigasi pengumpulan fakta di latar belakang untuk merumuskan masalah.
-\item	Langkah-langkah pencarian, pengelompokan, dan penapisan literatur atau sumber informasi untuk mengumpulkan informasi yang relevan tentang topik yang diangkat, termasuk teori (konsep atau teori apa saja yang perlu dicari), hal-hal yang telah dicapai oleh orang lain (cara mencari dan kata kuncinya), dan berbagai informasi pendukung, untuk mencari solusi terhadap masalah yang dibahas. Gunakan metodologi yang tepat dalam menggali informasi dan dokumentasikan prosesnya (termasuk rekaman wawancara atau survei) di dalam Lampiran, termasuk tautan ke video atau foto. Hasil penggalian informasi ini akan dijelaskan secara sistematis di Bab II Studi Literatur.
+    \item \textbf{Ekstraksi dan Segmentasi \textit{Frame} Video:}
+    \begin{enumerate}[label=\Alph*.]
+        \item Video dipecah menjadi urutan \textit{frame} gambar.
+        \item Deteksi wajah (\textit{Face Detection}) dilakukan pada setiap \textit{frame} menggunakan algoritma yang efisien (misalnya, MTCNN atau RetinaFace) untuk melokalisasi area wajah.
+        \item Area wajah diekstrak dan di-\textit{crop} (\textit{Face Cropping}) untuk menghilangkan latar belakang yang tidak relevan, meminimalkan \textit{noise}, dan memfokuskan model pada fitur manipulasi wajah.
+    \end{enumerate}
+    
+    \item \textbf{Standardisasi dan Normalisasi Data:}
+    \begin{enumerate}[label=\Alph*.]
+        \item Semua \textit{frame} wajah diubah ukurannya (\textit{resizing}) menjadi dimensi input yang seragam (misalnya, $256 \times 256$ atau $299 \times 299$ piksel).
+        \item Normalisasi nilai piksel dilakukan untuk menstandardisasi distribusi data input, mempercepat konvergensi model, dan mengurangi bias.
+    \end{enumerate}
+\end{enumerate}
+
+\subsubsection{Perancangan dan Implementasi Arsitektur Model}
+
+Tahap ini melibatkan perancangan arsitektur spesifik yang dirancang untuk mengatasi tantangan kompresi dan bias \textit{fairness}:
+
+\begin{enumerate}
+    \item \textbf{Seleksi Arsitektur Dasar (\textit{Baseline}):}
+    \begin{enumerate}[label=\Alph*.]
+        \item Memilih arsitektur \textit{deep learning} SOTA yang relevan dan terbukti kuat dalam deteksi \textit{deepfake} sebagai model \textit{baseline} (misalnya, XceptionNet, EfficientNet, atau InceptionV3) untuk tujuan perbandingan.
+    \end{enumerate}
+    
+    \item \textbf{Perancangan Model Hibrida (Optimal):}
+    \begin{enumerate}[label=\Alph*.]
+        \item Mengimplementasikan model hibrida untuk menangkap fitur Spasial (dalam \textit{frame}) dan Temporal (antar-\textit{frame}).
+        \item \textbf{Komponen Ekstraksi Fitur Spasial:} Menggunakan arsitektur Convolutional (seperti CNN yang dimodifikasi, ResNet, atau XceptionNet) untuk mengekstrak fitur visual dari setiap \textit{frame}.
+        \item \textbf{Komponen Pemodelan Temporal:} Mengintegrasikan lapisan \textit{Recurrent} (misalnya, LSTM atau Bi-LSTM) setelah fitur spasial diekstrak untuk menganalisis inkonsistensi pergerakan dan pola sekuensial antar-\textit{frame} video.
+        \item \textbf{Mekanisme Anti-Kompresi:} Mengintegrasikan teknik untuk meningkatkan ketahanan terhadap kompresi pada tingkat fitur (misalnya, mengaplikasikan filter tertentu yang sensitif terhadap artefak di \textit{feature map} atau menggunakan modul \textit{multi-domain awareness}).
+    \end{enumerate}
+    
+    \item \textbf{Definisi Fungsi \textit{Loss} dan \textit{Optimizer}:}
+    \begin{enumerate}[label=\Alph*.]
+        \item Menetapkan fungsi \textit{loss} yang sesuai untuk tugas klasifikasi biner (\textit{real} vs. \textit{fake}) (misalnya, \textit{Binary Cross-Entropy}).
+        \item Memilih \textit{optimizer} (misalnya, Adam atau SGD) dan mengatur \textit{hyperparameter} awal.
+    \end{enumerate}
+\end{enumerate}
+
+\subsubsection{Pelatihan Model (\textit{Training})}
+
+Tahap ini adalah proses iteratif untuk melatih dan menyempurnakan model:
+
+\begin{enumerate}
+    \item \textbf{Inisialisasi dan \textit{Transfer Learning} (TL):}
+    \begin{enumerate}[label=\Alph*.]
+        \item Menginisialisasi bobot model dengan bobot \textit{pre-trained} pada dataset besar (misalnya, ImageNet atau FF++) melalui teknik \textit{Transfer Learning} (TL). TL dipilih untuk memanfaatkan fitur tingkat rendah yang sudah dipelajari dan mempercepat konvergensi.
+    \end{enumerate}
+    
+    \item \textbf{Pelatihan Iteratif dan Validasi:}
+    \begin{enumerate}[label=\Alph*.]
+        \item Model dilatih menggunakan dataset latih yang telah diproses.
+        \item Proses diulang selama sejumlah waktu yang ditentukan.
+        \item Pemantauan kinerja model dilakukan pada dataset validasi di setiap pengulangan untuk mendeteksi \textit{overfitting} dan menyesuaikan \textit{hyperparameter} (\textit{fine-tuning}).
+    \end{enumerate}
+    
+    \item \textbf{Pengujian \textit{Cross-Generasi} dan \textit{Cross-Dataset} (Generalisasi):}
+    \begin{enumerate}[label=\Alph*.]
+        \item Melakukan pelatihan dan pengujian tambahan pada subset data yang merepresentasikan \textit{deepfake} generasi baru atau tipe manipulasi yang berbeda untuk menguji generalisasi model sebelum masuk ke tahap evaluasi akhir.
+    \end{enumerate}
+\end{enumerate}
+
+\subsubsection{Analisis dan Pengurangan Bias (\textit{Fairness}/Etnis)}
+
+Karena masalah bias etnis menjadi fokus utama, model harus dianalisis dan disesuaikan:
+
+\begin{enumerate}
+    \item \textbf{Pengujian Bias Awal:} Model yang telah dilatih dievaluasi pada subset data etnis Indonesia (subjek non-Kaukasia) untuk mengukur \textit{Equal Opportunity Difference} (EOD) model di antara kelompok etnis, mengidentifikasi bias yang mungkin terjadi.
+    
+    \item \textbf{Penerapan Teknik Pengurangan Bias:} Jika bias signifikan ditemukan, mekanisme \textit{debiasing} (misalnya, \textit{Adversarial Debiasing} pada lapisan fitur atau penyesuaian bobot \textit{loss} untuk kelompok minoritas) diterapkan, dan model dilatih ulang untuk meningkatkan akurasi dan konsistensi kinerja di semua subjek etnis Indonesia.
+\end{enumerate}
+
+\subsubsection{Evaluasi Kinerja Akhir}
+
+Tahap akhir ini sesuai dengan Rumusan Masalah ke-3:
+
+\begin{enumerate}
+    \item \textbf{Evaluasi Komparatif:} Model terbaik hasil pengembangan (setelah \textit{fine-tuning} dan \textit{debiasing}) diuji pada dataset uji akhir (\textit{test set}) dan dibandingkan dengan model \textit{baseline} SOTA.
+    
+    \item \textbf{Perhitungan Metrik Kinerja:} Perhitungan metrik kinerja utama (Akurasi, AUC, dan F1-\textit{score}) dilakukan untuk membandingkan model-model.
+    
+    \item \textbf{Kritik dan Keterbatasan Model:} Menganalisis keterbatasan model yang dikembangkan, terutama kegagalannya dalam deteksi pada skenario ekstrem (misalnya, kompresi sangat tinggi atau resolusi sangat rendah), untuk menyimpulkan area perbaikan di masa depan.
 \end{enumerate}

@@ -1,0 +1,26 @@
+\begin{table}[H]
+\tiny
+\caption{Perbandingan Performa Model Detektor \textit{Cross Domain}}
+\label{tbl:cross-domain}
+\begin{tabular}{|l|l|l|c|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{Type} & \textbf{Detector} & \textbf{Backbone} & \textbf{FF++\_c23} & \textbf{FF++\_c40} & \textbf{FF-DF} & \textbf{FF-F2F} & \textbf{FF-FS} & \textbf{FF-NT} & \textbf{Avg.} & \textbf{Top3} \\
+    \hline
+    Naive & Meso4 & MesoNet & 6,077 & 5,920 & 6,771 & 6,170 & 5,946 & 5,701 & 6,097 & 0 \\
+    Naive & MesoIncep & MesoNet & 7,583 & 7,278 & 8,542 & 8,087 & 7,421 & 6,517 & 7,571 & 0 \\
+    Naive & CNN-Aug & ResNet & 8,493 & 7,846 & 9,048 & 8,788 & 9,026 & 7,313 & 8,419 & 0 \\
+    Naive & Xception & Xception & 9,637 & 8,261 & 9,799 & 9,785 & 9,833 & 9,385 & 9,450 & 4 \\
+    Naive & EfficientB4 & Efficient & 9,567 & 8,150 & 9,757 & 9,758 & 9,797 & 9,308 & 9,389 & 0 \\
+    Spatial & Capsule & Capsule & 8,421 & 7,040 & 8,669 & 8,634 & 8,734 & 7,804 & 8,217 & 0 \\
+    Spatial & FWA & Xception & 8,765 & 7,357 & 9,210 & 9,000 & 8,843 & 8,120 & 8,549 & 0 \\
+    Spatial & X-ray & HRNet & 9,592 & 7,925 & 9,794 & 9,872 & 9,871 & 9,290 & 9,391 & 3 \\
+    Spatial & FFD & Xception & 9,624 & 8,237 & 9,803 & 9,784 & 9,853 & 9,306 & 9,434 & 1 \\
+    Spatial & CORE & Xception & 9,638 & 8,194 & 9,787 & 9,803 & 9,823 & 9,339 & 9,431 & 2 \\
+    Spatial & RECCE & Designed & 9,621 & 8,190 & 9,797 & 9,779 & 9,785 & 9,357 & 9,422 & 1 \\
+    Spatial & UCF & Xception & 9,705 & 8,399 & 9,883 & 9,840 & 9,896 & 9,441 & 9,527 & 6 \\
+    Frequency & F3Net & Xception & 9,635 & 8,271 & 9,793 & 9,796 & 9,844 & 9,354 & 9,449 & 1 \\
+    Frequency & SPSL & Xception & 9,610 & 8,174 & 9,783 & 9,754 & 9,829 & 9,299 & 9,408 & 3 \\
+    Frequency & SRM & Xception & 9,576 & 8,114 & 9,733 & 9,696 & 9,740 & 9,295 & 9,359 & 2 \\
+    \hline
+\end{tabular}
+\end{table}
